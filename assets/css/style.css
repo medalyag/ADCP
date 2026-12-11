@@ -1,0 +1,157 @@
+/* =====================================================================
+   ADCP - feuille de style principale
+   Direction : Sahel de Ségou. Indigo du fleuve Niger, or du Sahel,
+   et un motif inspiré du bogolan, utilisé seulement en bandeau.
+   Tout se règle depuis les variables ci-dessous.
+   ===================================================================== */
+:root{
+  /* Couleurs */
+  --indigo-950:#0D1630; --indigo-900:#111C36; --indigo-800:#1C2B4D; --indigo-700:#2A3F6E;
+  --indigo-200:#C9D2E6; --indigo-100:#E6EAF3; --indigo-50:#F0F3F9;
+  --gold:#D9A021; --gold-dark:#A87A0C; --gold-light:#FBF1D6;
+  --green:#1F7A4D; --green-light:#E3F3EA; --red:#B3261E; --red-light:#FDECEA;
+  --ink:#18202F; --gray-dark:#444D63; --muted:#6B7488; --line:#DCE1EB;
+  --bg:#F5F6F8; --white:#FFFFFF;
+  --primary-color:var(--indigo-800); --dark-color:var(--indigo-900);
+
+  /* Typographie */
+  --font-title:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-size-xl:1.35rem; --font-size-2xl:1.75rem; --font-size-3xl:2.15rem;
+
+  /* Espacements */
+  --space-xs:.5rem; --space-sm:.75rem; --space-md:1.25rem; --space-lg:2rem; --space-xl:3rem; --space-2xl:4.5rem;
+
+  /* Formes et ombres */
+  --border-radius:8px; --radius-sm:5px; --radius-lg:14px;
+  --shadow-sm:0 1px 2px rgba(17,28,54,.08),0 2px 6px rgba(17,28,54,.05);
+  --shadow-md:0 6px 18px rgba(17,28,54,.12);
+  --container:1180px;
+
+  /* Motif bogolan (images intégrées, aucun fichier externe) */
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D9A021' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M0 32h14l6-10 8 20 8-20 6 10h22'/%3E%3Cpath d='M32 4v10M27 9h10M32 50v10M27 55h10'/%3E%3C/g%3E%3Cg fill='%23D9A021'%3E%3Crect x='6' y='6' width='4' height='4' transform='rotate%2845 8 8%29'/%3E%3Crect x='54' y='54' width='4' height='4' transform='rotate%2845 56 56%29'/%3E%3Ccircle cx='56' cy='8' r='2'/%3E%3Ccircle cx='8' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);font-size:1rem;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--indigo-700);text-underline-offset:3px}
+a:hover{color:var(--indigo-900)}
+h1,h2,h3,h4{font-family:var(--font-title);color:var(--indigo-900);line-height:1.15;letter-spacing:-.015em;margin:0 0 .6em;font-weight:700}
+h1{font-size:clamp(2rem,4.2vw,3.35rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.55rem,2.8vw,2.15rem)}
+h3{font-size:1.2rem;font-weight:650}
+h4{font-size:1.05rem}
+p{margin:0 0 1em}
+ul{padding-left:1.2rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:3px}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 1.25rem}
+.text-center{text-align:center}
+.mt-4{margin-top:var(--space-lg)}
+.bg-light{background:var(--bg)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--indigo-900);color:#fff;padding:.6rem 1rem;z-index:3000}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ------------------------------------------------------------ Navigation */
+.navbar{position:sticky;top:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--line)}
+.nav-container{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--indigo-900);min-width:0}
+.logo img{border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--gold)}
+.logo-short{font-family:var(--font-title);font-size:1.45rem;font-weight:800;letter-spacing:.01em;color:var(--indigo-900)}
+.logo-highlight{display:none;font-size:.78rem;line-height:1.25;font-weight:600;color:var(--gray-dark);max-width:260px}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--line);background:var(--white);border-radius:var(--border-radius);font-size:1.2rem;color:var(--indigo-900);cursor:pointer}
+.nav-menu{display:none;list-style:none;margin:0;padding:.5rem 1.25rem 1rem;position:absolute;top:100%;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);box-shadow:var(--shadow-md)}
+.nav-menu.active{display:block}
+.nav-link{display:block;padding:.8rem .25rem;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--indigo-50)}
+.nav-link:hover{color:var(--indigo-700)}
+.nav-link.active{color:var(--indigo-900);box-shadow:inset 3px 0 0 var(--gold);padding-left:.75rem}
+@media (min-width:980px){
+  .menu-toggle{display:none}
+  .nav-menu{display:flex;position:static;padding:0;border:0;box-shadow:none;background:none;gap:.25rem}
+  .nav-link{padding:.5rem .85rem;border-bottom:0;border-radius:var(--radius-sm);position:relative}
+  .nav-link.active{box-shadow:none;padding-left:.85rem;background:var(--indigo-50)}
+  .nav-link.active::after{content:"";position:absolute;left:.85rem;right:.85rem;bottom:2px;height:3px;background:var(--gold);border-radius:2px}
+}
+@media (min-width:1240px){.logo-highlight{display:block}}
+
+/* --------------------------------------------------------------- Boutons */
+.btn,.btn-submit{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.72rem 1.35rem;border-radius:var(--radius-sm);border:2px solid transparent;font:600 1rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.btn:active,.btn-submit:active{transform:translateY(1px)}
+.btn-lg{padding:.9rem 1.7rem;font-size:1.05rem}
+.btn-primary,.btn-submit{background:var(--gold);color:var(--indigo-950)}
+.btn-primary:hover,.btn-submit:hover{background:#E8B034;color:var(--indigo-950)}
+.btn-secondary{background:var(--indigo-800);color:#fff}
+.btn-secondary:hover{background:var(--indigo-700);color:#fff}
+.btn-outline{background:transparent;color:var(--indigo-800);border-color:var(--indigo-800)}
+.btn-outline:hover{background:var(--indigo-800);color:#fff}
+.btn:disabled,.btn-submit:disabled{opacity:.6;cursor:not-allowed}
+/* Sur fond sombre, les boutons secondaires deviennent des contours clairs */
+.hero .btn-secondary,.about-hero .btn-secondary,.cta-donate .btn-secondary,.cta-donate .btn-outline,.cta-section .btn-secondary,.hero .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn-secondary:hover,.cta-donate .btn-secondary:hover,.cta-donate .btn-outline:hover,.hero .btn-outline:hover{background:#fff;color:var(--indigo-900)}
+
+/* ------------------------------------------------------ Sections communes */
+.section{padding:var(--space-2xl) 0}
+.section-header{max-width:68ch;margin:0 0 var(--space-xl)}
+.section-title{margin-bottom:.4rem}
+.section-subtitle{font-size:1.08rem;color:var(--gray-dark);margin:0}
+.section-header[style*="center"],.section-header.text-center{margin-left:auto;margin-right:auto;text-align:center}
+.empty-state{padding:var(--space-lg);text-align:center;color:var(--muted);background:var(--bg);border:1px dashed var(--indigo-200);border-radius:var(--border-radius)}
+
+/* ----------------------------------------------------- Bandeau d'accueil */
+.hero{position:relative;background:var(--indigo-900);color:#fff;overflow:hidden;padding:var(--space-2xl) 0 calc(var(--space-2xl) + 18px)}
+.hero-overlay{position:absolute;inset:0;background-image:var(--pattern);background-size:96px 96px;opacity:.13;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 100%);mask-image:linear-gradient(100deg,transparent 35%,#000 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--indigo-950) var(--pattern) 0 50%/36px 36px repeat-x;border-top:2px solid var(--gold)}
+.hero-content{position:relative;display:grid;gap:var(--space-xl);align-items:center}
+.hero-title{color:#fff;max-width:18ch;margin-bottom:var(--space-md)}
+.hero-subtitle{font-size:1.15rem;color:var(--indigo-200);max-width:56ch;margin-bottom:var(--space-lg)}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-stats{display:grid;gap:.9rem}
+.stat-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--gold);padding:1rem 1.25rem;border-radius:var(--radius-sm)}
+.stat-number{font-family:var(--font-title);font-size:2.2rem;font-weight:800;line-height:1;color:#fff}
+.stat-label{margin-top:.3rem;color:var(--indigo-200);font-size:.95rem}
+@media (min-width:600px){.hero-stats{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:980px){
+  .hero{padding:5.5rem 0 calc(5.5rem + 18px)}
+  .hero-content{grid-template-columns:1.35fr .65fr}
+  .hero-stats{grid-template-columns:1fr}
+}
+
+/* --------------------------------------------- Domaines d'intervention */
+.missions-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.mission-card{background:var(--white);border:1px solid var(--line);border-radius:var(--border-radius);padding:1.6rem 1.4rem;display:flex;flex-direction:column;gap:.25rem;transition:box-shadow .2s,border-color .2s}
+.mission-card:hover{box-shadow:var(--shadow-md);border-color:var(--indigo-200)}
+.mission-icon{width:50px;height:50px;border-radius:12px;background:var(--indigo-800);color:var(--gold);display:grid;place-items:center;font-size:1.3rem;margin-bottom:.8rem}
+.mission-card h3{margin-bottom:.35rem}
+.mission-card p{color:var(--gray-dark);flex:1}
+.mission-link{font-weight:600;text-decoration:none;color:var(--indigo-800)}
+.mission-link:hover{text-decoration:underline}
+
+/* ----------------------------------------------- Pied de page */
+.footer{position:relative;background:var(--indigo-950);color:var(--indigo-200);padding:calc(var(--space-xl) + 18px) 0 0;margin-top:0}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--indigo-900) var(--pattern) 0 50%/36px 36px repeat-x;border-bottom:2px solid var(--gold)}
+.footer-grid{display:grid;gap:var(--space-lg);padding-bottom:var(--space-xl)}
+@media (min-width:640px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.footer-grid{grid-template-columns:1.4fr .9fr 1fr 1.3fr}}
+.footer a{color:var(--indigo-200);text-decoration:none}
+.footer a:hover{color:#fff;text-decoration:underline}
+.footer-title{color:#fff;font-size:1.05rem;margin-bottom:1rem}
+.footer-logo{display:flex;align-items:center;gap:.7rem}
+.footer-logo i{color:var(--gold)}
+.footer-description{font-size:.95rem;color:var(--indigo-200);max-width:42ch}
+.footer-links{list-style:none;margin:0;padding:0}
+.footer-links li{margin:.45rem 0}
+.social-links{display:flex;gap:.6rem;margin-top:1rem}
+.social-link{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff!important}
+.social-link:hover{background:var(--gold);color:var(--indigo-950)!important;text-decoration:none!important}
+.contact-info .contact-item{display:flex;gap:.8rem;margin-bottom:1rem;font-size:.95rem}
+.footer .contact-item i{color:var(--gold);margin-top:.3rem;width:1.1rem;text-align:center}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1.25rem 0 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-size:.88rem}
+.footer-bottom p{margin:0 0 .3rem}
+.footer-badges{display:flex;flex-wrap:wrap;gap:.6rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.3rem .85rem;font-size:.82rem;color:#fff}
+.badge i{color:var(--gold)}
+
+/* Logo du pied de page */
+img.footer-logo{display:inline-block;vertical-align:middle;width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 .7rem 0 0}

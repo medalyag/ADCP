@@ -4,7 +4,7 @@
             <!-- Colonne 1 : À propos -->
             <div class="footer-col">
                 <h3 class="footer-title">
-                    <img src="assets/images/logo-adcp.png" alt="Logo ADCP" class="footer-logo">
+                    <img src="<?= e(url('photo.jpg')) ?>" alt="Logo ADCP" class="footer-logo">
                     A.D.C.P
                 </h3>
                 <p class="footer-description">

@@ -38,26 +38,4 @@ document.addEventListener('DOMContentLoaded', function () {
             item.classList.toggle('active');
         });
     });
-
-    // Apparition des cartes de partenariat
-    var cards = document.querySelectorAll('.partnership-card');
-    if ('IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry, i) {
-                if (entry.isIntersecting) {
-                    setTimeout(function () {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, i * 100);
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-        cards.forEach(function (card) {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity .5s ease, transform .5s ease';
-            obs.observe(card);
-        });
-    }
 });

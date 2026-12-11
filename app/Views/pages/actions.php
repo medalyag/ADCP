@@ -1,4 +1,3 @@
-<?php page_script("js/page-actions.js"); ?>
 
     <!-- Hero Section -->
     <section class="actions-hero">

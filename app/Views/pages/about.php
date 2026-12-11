@@ -1,4 +1,3 @@
-<?php page_script("js/page-about.js"); ?>
 <!-- Hero Section -->
     <section class="about-hero">
         <div class="container about-hero-content">

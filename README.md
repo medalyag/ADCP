@@ -18,7 +18,8 @@ config/              config.example.php (modèle) — config.php n'est JAMAIS pu
 database/            schema.sql (tables) et seed.sql (contenu repris de l'ancien site)
 storage/             journaux d'erreurs et sessions (inaccessible depuis le web)
 uploads/             images envoyées depuis l'admin (aucun script ne peut s'y exécuter)
-assets/              css/, js/, img/
+assets/              css/ (design), js/, img/
+tools/               dev-router.php : serveur de test local (php -S 127.0.0.1:8000 tools/dev-router.php)
 ```
 
 ## Adresses
@@ -35,7 +36,7 @@ Admin : `/admin` (projets, événements, actualités, messages, offres de parten
    - `setup_token` et `app_key` : deux longues valeurs aléatoires différentes (40 caractères ou plus).
    - `force_https` : `true` une fois le certificat SSL gratuit activé.
 4. **Fichiers** : envoyez TOUT le contenu du projet dans le dossier `htdocs/` (FTP ou gestionnaire de fichiers), **y compris les fichiers cachés `.htaccess`** (racine, `app/`, `config/`, `database/`, `storage/`, `uploads/`).
-5. **Dossiers `assets/css`, `assets/js/main.js`, `Photo/`, `documents/`** : ces dossiers n'étaient pas dans le dépôt GitHub. Copiez-les depuis votre version actuelle du site.
+5. **Images** : le design (`assets/css/`, `assets/js/main.js`) est inclus dans le dépôt. Il ne reste à copier que vos dossiers de photos `Photo/` et `documents/` (non versionnés), s'ils servent encore. Les images des projets, actualités et événements se téléversent désormais depuis l'admin.
 6. **Premier administrateur** : ouvrez `https://votre-site/admin/setup`, entrez le jeton `setup_token` et créez votre compte. Cette page disparaît ensuite d'elle-même.
 7. **Vérification obligatoire** : ouvrez `https://votre-site/config/config.php`, `https://votre-site/app/bootstrap.php` et `https://votre-site/database/schema.sql`. Chacune doit afficher « Forbidden » (403). Si l'une s'affiche, **ne mettez pas le site en ligne** et vérifiez que les `.htaccess` ont bien été envoyés.
 
@@ -58,3 +59,7 @@ Admin : `/admin` (projets, événements, actualités, messages, offres de parten
 - Aucun e-mail n'est envoyé (la fonction `mail()` est bloquée par InfinityFree). Les messages et offres arrivent dans l'admin, avec un compteur de non-lus.
 - Le texte des actualités/projets est du texte brut : deux sauts de ligne = nouveau paragraphe.
 - Sauvegardez régulièrement la base via phpMyAdmin (Exporter).
+
+## Design
+
+Tout se règle dans les variables en tête de `assets/css/style.css` (couleurs `--indigo-*`, `--gold`, polices, espacements). Le motif géométrique du bandeau et du pied de page est défini une seule fois (`--pattern`). Le contenu ne dépend jamais de JavaScript pour s'afficher.
