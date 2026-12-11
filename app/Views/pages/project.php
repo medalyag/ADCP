@@ -1,0 +1,26 @@
+<?php
+use App\Models\Taxonomy;
+$d = Taxonomy::DOMAINS[$project['domain']] ?? null;
+?>
+<section class="actions-hero">
+    <div class="container">
+        <?php if ($d): ?><span class="featured-badge"><?= e($d['label']) ?></span><?php endif; ?>
+        <h1><?= e($project['title']) ?></h1>
+        <p class="detail-meta">
+            <span><i class="fas fa-flag"></i> <?= e(Taxonomy::PROJECT_STATUS[$project['status']] ?? '') ?></span>
+            <?php if ($project['period_label']): ?><span><i class="far fa-calendar"></i> <?= e($project['period_label']) ?></span><?php endif; ?>
+            <?php if ($project['location']): ?><span><i class="fas fa-map-marker-alt"></i> <?= e($project['location']) ?></span><?php endif; ?>
+            <?php if ($project['extra_label']): ?><span><i class="fas fa-users"></i> <?= e($project['extra_label']) ?></span><?php endif; ?>
+        </p>
+    </div>
+</section>
+<section class="section">
+    <div class="container detail-container">
+        <?php if ($project['image']): ?>
+            <img class="detail-image" src="<?= e(upload_url($project['image'])) ?>" alt="<?= e($project['title']) ?>">
+        <?php endif; ?>
+        <p class="detail-lead"><?= e($project['summary']) ?></p>
+        <?php if ($project['description']): ?><div class="detail-body"><?= text_to_html($project['description']) ?></div><?php endif; ?>
+        <p><a href="<?= e(url('/actions')) ?>" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Tous nos projets</a></p>
+    </div>
+</section>

@@ -1,0 +1,58 @@
+<?php
+use App\Core\Auth;
+use App\Models\Message;
+use App\Models\Partnership;
+
+$me = Auth::user();
+$current = current_path();
+$unread = Message::unreadCount();
+$newOffers = Partnership::newCount();
+$nav = [
+    ['/admin', 'Tableau de bord', 'fa-gauge', null],
+    ['/admin/projets', 'Projets', 'fa-diagram-project', null],
+    ['/admin/evenements', 'Événements', 'fa-calendar-days', null],
+    ['/admin/actualites', 'Actualités', 'fa-newspaper', null],
+    ['/admin/messages', 'Messages', 'fa-envelope', $unread],
+    ['/admin/partenariats', 'Offres de partenariat', 'fa-handshake', $newOffers],
+];
+if (Auth::hasRole('admin')) {
+    $nav[] = ['/admin/utilisateurs', 'Utilisateurs', 'fa-users-gear', null];
+}
+?><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title><?= e($pageTitle ?? 'Administration') ?> | Admin ADCP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
+</head>
+<body class="admin">
+<aside class="sidebar-admin">
+    <a class="brand" href="<?= e(url('/admin')) ?>"><i class="fas fa-dove"></i> ADCP Admin</a>
+    <nav>
+        <?php foreach ($nav as [$path, $label, $icon, $badge]): ?>
+        <a href="<?= e(url($path)) ?>" class="<?= ($path === '/admin' ? $current === '/admin' : str_starts_with($current, $path)) ? 'active' : '' ?>">
+            <i class="fas <?= e($icon) ?>"></i> <?= e($label) ?>
+            <?php if ($badge): ?><span class="badge"><?= (int) $badge ?></span><?php endif; ?>
+        </a>
+        <?php endforeach; ?>
+    </nav>
+    <div class="sidebar-foot">
+        <a href="<?= e(url('/')) ?>" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Voir le site</a>
+        <a href="<?= e(url('/admin/compte')) ?>"><i class="fas fa-user-gear"></i> <?= e($me['name']) ?></a>
+        <form method="post" action="<?= e(url('/admin/logout')) ?>">
+            <?= csrf_field() ?>
+            <button type="submit" class="link-btn"><i class="fas fa-right-from-bracket"></i> Déconnexion</button>
+        </form>
+    </div>
+</aside>
+<main class="admin-main">
+    <?php if ($m = flash('success')): ?><div class="alert ok" role="status"><?= e($m) ?></div><?php endif; ?>
+    <?php if ($m = flash('error')): ?><div class="alert err" role="alert"><?= e($m) ?></div><?php endif; ?>
+    <?= $content ?>
+</main>
+<script src="<?= e(asset('js/admin.js')) ?>"></script>
+</body>
+</html>

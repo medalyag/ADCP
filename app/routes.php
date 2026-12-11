@@ -1,0 +1,83 @@
+<?php
+declare(strict_types=1);
+
+use App\Controllers\Admin\AccountController;
+use App\Controllers\Admin\ArticleAdminController;
+use App\Controllers\Admin\AuthController;
+use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\EventAdminController;
+use App\Controllers\Admin\MessageAdminController;
+use App\Controllers\Admin\PartnershipAdminController;
+use App\Controllers\Admin\ProjectAdminController;
+use App\Controllers\Admin\UserAdminController;
+use App\Controllers\ArticleController;
+use App\Controllers\ContactController;
+use App\Controllers\EventController;
+use App\Controllers\PageController;
+use App\Controllers\PartnershipController;
+use App\Controllers\ProjectController;
+
+/** @var App\Core\Router $router */
+
+// ---------------------------------------------------------------- Site public
+$router->get('/', [PageController::class, 'home']);
+$router->get('/a-propos', [PageController::class, 'about']);
+
+$router->get('/actions', [ProjectController::class, 'index']);
+$router->get('/actions/{slug}', [ProjectController::class, 'show']);
+
+$router->get('/actualites', [ArticleController::class, 'index']);
+$router->get('/actualites/{slug}', [ArticleController::class, 'show']);
+
+$router->get('/evenements', [EventController::class, 'index']);
+$router->get('/evenements/{slug}', [EventController::class, 'show']);
+
+$router->get('/contact', [ContactController::class, 'show']);
+$router->post('/contact', [ContactController::class, 'send']);
+
+$router->get('/partenariat', [PartnershipController::class, 'show']);
+$router->post('/partenariat', [PartnershipController::class, 'send']);
+
+// ------------------------------------------------------------ Administration
+$router->get('/admin/login', [AuthController::class, 'showLogin']);
+$router->post('/admin/login', [AuthController::class, 'login']);
+$router->get('/admin/setup', [AuthController::class, 'showSetup']);
+$router->post('/admin/setup', [AuthController::class, 'setup']);
+$router->post('/admin/logout', [AuthController::class, 'logout'], ['auth']);
+
+$router->get('/admin', [DashboardController::class, 'index'], ['auth']);
+$router->get('/admin/compte', [AccountController::class, 'show'], ['auth']);
+$router->post('/admin/compte/mot-de-passe', [AccountController::class, 'changePassword'], ['auth']);
+
+// Contenus : projets, evenements, actualites (editeurs et administrateurs)
+foreach ([
+    'projets' => ProjectAdminController::class,
+    'evenements' => EventAdminController::class,
+    'actualites' => ArticleAdminController::class,
+] as $key => $controller) {
+    $router->get("/admin/$key", [$controller, 'index'], ['auth']);
+    $router->get("/admin/$key/nouveau", [$controller, 'create'], ['auth']);
+    $router->post("/admin/$key", [$controller, 'store'], ['auth']);
+    $router->get("/admin/$key/{id}/modifier", [$controller, 'edit'], ['auth']);
+    $router->post("/admin/$key/{id}", [$controller, 'update'], ['auth']);
+    $router->post("/admin/$key/{id}/supprimer", [$controller, 'destroy'], ['auth']);
+}
+
+// Messages et offres de partenariat
+$router->get('/admin/messages', [MessageAdminController::class, 'index'], ['auth']);
+$router->get('/admin/messages/{id}', [MessageAdminController::class, 'show'], ['auth']);
+$router->post('/admin/messages/{id}/lu', [MessageAdminController::class, 'toggle'], ['auth']);
+$router->post('/admin/messages/{id}/supprimer', [MessageAdminController::class, 'destroy'], ['auth']);
+
+$router->get('/admin/partenariats', [PartnershipAdminController::class, 'index'], ['auth']);
+$router->get('/admin/partenariats/{id}', [PartnershipAdminController::class, 'show'], ['auth']);
+$router->post('/admin/partenariats/{id}', [PartnershipAdminController::class, 'update'], ['auth']);
+$router->post('/admin/partenariats/{id}/supprimer', [PartnershipAdminController::class, 'destroy'], ['auth']);
+
+// Comptes utilisateurs : administrateurs uniquement
+$router->get('/admin/utilisateurs', [UserAdminController::class, 'index'], ['role:admin']);
+$router->get('/admin/utilisateurs/nouveau', [UserAdminController::class, 'create'], ['role:admin']);
+$router->post('/admin/utilisateurs', [UserAdminController::class, 'store'], ['role:admin']);
+$router->get('/admin/utilisateurs/{id}/modifier', [UserAdminController::class, 'edit'], ['role:admin']);
+$router->post('/admin/utilisateurs/{id}', [UserAdminController::class, 'update'], ['role:admin']);
+$router->post('/admin/utilisateurs/{id}/mot-de-passe', [UserAdminController::class, 'resetPassword'], ['role:admin']);

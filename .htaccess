@@ -1,0 +1,42 @@
+# ADCP - configuration Apache (InfinityFree compatible)
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Dossiers internes : jamais accessibles depuis le web
+    RewriteRule ^(app|config|database|storage|tests|\.git)(/|$) - [F,L]
+
+    # Fichiers caches (.env, .git, .htpasswd...) sauf .well-known
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Tout ce qui n'est pas un fichier/dossier reel passe par le routeur
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Fichiers sensibles par extension
+<FilesMatch "\.(sql|md|log|ini|dist|sh|bak|old|lock|json|yml|yaml|env|inc|example)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Le routeur est le seul PHP executable a la racine
+<FilesMatch "^(?!index\.php$).*\.(php|phtml|phar)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+ServerSignature Off
