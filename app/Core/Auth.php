@@ -36,11 +36,74 @@ final class Auth
         }
         RateLimiter::clear('login_email', $email);
 
+        // Double authentification : le mot de passe seul ne suffit pas, on attend le code
+        if ((int) ($user['totp_enabled'] ?? 0) === 1) {
+            Session::regenerate();
+            Session::set('pending_2fa', ['id' => (int) $user['id'], 'at' => time(), 'fails' => 0]);
+            Session::set('ua', hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')));
+            return 'totp';
+        }
+        self::completeLogin((int) $user['id'], $ip);
+        return true;
+    }
+
+    private static function completeLogin(int $userId, string $ip): void
+    {
         Session::regenerate(); // anti fixation de session
-        Session::set('user_id', (int) $user['id']);
+        Session::forget('pending_2fa');
+        Session::set('user_id', $userId);
         Session::set('ua', hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')));
-        Database::run('UPDATE users SET last_login = NOW() WHERE id = ?', [$user['id']]);
-        Audit::log('login', 'user', (int) $user['id'], (int) $user['id'], $ip);
+        Database::run('UPDATE users SET last_login = NOW() WHERE id = ?', [$userId]);
+        Audit::log('login', 'user', $userId, $userId, $ip);
+    }
+
+    /** Utilisateur en attente de son code 2FA (valable 5 min), ou null. */
+    public static function pending2fa(): ?int
+    {
+        $p = Session::get('pending_2fa');
+        if (!is_array($p) || time() - (int) ($p['at'] ?? 0) > 300) {
+            Session::forget('pending_2fa');
+            return null;
+        }
+        $ua = hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
+        if (!hash_equals((string) Session::get('ua', ''), $ua)) {
+            Session::forget('pending_2fa');
+            return null;
+        }
+        return (int) $p['id'];
+    }
+
+    /** Valide un code TOTP ou un code de secours. Retourne true, false ou 'locked'. */
+    public static function verifySecondFactor(string $code, string $ip): bool|string
+    {
+        $id = self::pending2fa();
+        if ($id === null) {
+            return false;
+        }
+        if (RateLimiter::tooMany('totp_user', (string) $id, 5, self::WINDOW) || RateLimiter::tooMany('totp_ip', $ip, 15, self::WINDOW)) {
+            Session::forget('pending_2fa');
+            return 'locked';
+        }
+        $row = Database::one('SELECT totp_secret, totp_last_step, totp_recovery, active FROM users WHERE id = ? AND totp_enabled = 1', [$id]);
+        $ok = false;
+        if ($row !== null && (int) $row['active'] === 1) {
+            $secret = Totp::decrypt($row['totp_secret']);
+            $step = $secret !== null ? Totp::verify($secret, $code, (int) $row['totp_last_step']) : null;
+            if ($step !== null) {
+                // UPDATE conditionnel : un meme code ne peut pas servir deux fois
+                $ok = Database::run('UPDATE users SET totp_last_step = ? WHERE id = ? AND (totp_last_step IS NULL OR totp_last_step < ?)', [$step, $id, $step])->rowCount() === 1;
+            } else {
+                $ok = TwoFactor::consumeRecoveryCode($id, (string) $row['totp_recovery'], $code);
+            }
+        }
+        if (!$ok) {
+            RateLimiter::hit('totp_user', (string) $id);
+            RateLimiter::hit('totp_ip', $ip);
+            Audit::log('2fa_failed', 'user', $id, $id, $ip);
+            return false;
+        }
+        RateLimiter::clear('totp_user', (string) $id);
+        self::completeLogin($id, $ip);
         return true;
     }
 
@@ -74,7 +137,7 @@ final class Auth
             self::$loaded = true;
             return null;
         }
-        $user = Database::one('SELECT id, name, email, role, active FROM users WHERE id = ?', [$id]);
+        $user = Database::one('SELECT id, name, email, role, active, totp_enabled FROM users WHERE id = ?', [$id]);
         if ($user === null || (int) $user['active'] !== 1) {
             self::logout();
             self::$loaded = true;

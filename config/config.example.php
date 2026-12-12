@@ -7,6 +7,13 @@ return [
     // 'production' : aucune erreur affichee. 'development' : erreurs visibles (en local seulement).
     'env' => 'production',
 
+    // Adresse SECRETE de l'administration : 10 a 60 caracteres (minuscules, chiffres, tirets).
+    // Exemple : "gestion-k7q2m9x4vb". /admin ne fonctionnera plus (404). Ne la partagez qu'aux membres.
+    'admin_path' => 'CHANGER-par-un-secret-aleatoire',
+
+    // Adresse publique du site (sans / final) : sert au plan du site (sitemap.xml) pour Google.
+    'site_url' => 'https://VOTRE-SITE.example',
+
     // Si le site est dans un sous-dossier (ex: /adcp), mettez '/adcp'. Sinon ''.
     'base_path' => '',
 

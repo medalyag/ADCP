@@ -10,6 +10,10 @@ CREATE TABLE IF NOT EXISTS users (
     role          ENUM('admin','editor') NOT NULL DEFAULT 'editor',
     active        TINYINT(1) NOT NULL DEFAULT 1,
     last_login    DATETIME NULL,
+    totp_secret   VARCHAR(255) NULL,       -- cle 2FA chiffree (AES-256-GCM)
+    totp_enabled  TINYINT(1) NOT NULL DEFAULT 0,
+    totp_last_step BIGINT UNSIGNED NULL,   -- anti-rejeu des codes
+    totp_recovery TEXT NULL,               -- empreintes des codes de secours
     created_at    DATETIME NOT NULL,
     PRIMARY KEY (id),
     UNIQUE KEY uq_users_email (email)
@@ -128,4 +132,22 @@ CREATE TABLE IF NOT EXISTS audit_log (
     created_at DATETIME NOT NULL,
     PRIMARY KEY (id),
     KEY idx_audit_date (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Statistiques de frequentation : aucune donnee personnelle (ni IP, ni cookie).
+-- visitor_hash = empreinte qui change chaque jour : compte les visiteurs uniques
+-- du jour sans jamais permettre de reconnaitre quelqu'un d'un jour a l'autre.
+CREATE TABLE IF NOT EXISTS page_views (
+    id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    day          DATE NOT NULL,
+    path         VARCHAR(190) NOT NULL,
+    referrer     VARCHAR(120) NULL,
+    device       ENUM('desktop','mobile','tablet') NOT NULL DEFAULT 'desktop',
+    browser      VARCHAR(20) NOT NULL DEFAULT 'Autre',
+    visitor_hash CHAR(32) NOT NULL,
+    created_at   DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_views_day (day),
+    KEY idx_views_path (day, path),
+    KEY idx_views_visitor (day, visitor_hash)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

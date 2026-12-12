@@ -41,11 +41,44 @@ final class AuthController extends Controller
             Session::flash('error', 'Trop de tentatives. Réessayez dans 15 minutes.');
             $this->redirect('/admin/login');
         }
+        if ($result === 'totp') {
+            $this->redirect('/admin/verification');
+        }
         if ($result !== true) {
             Session::flash('error', 'Email ou mot de passe incorrect.');
             $this->redirect('/admin/login');
         }
         $this->redirect('/admin');
+    }
+
+    public function showSecondFactor(Request $r): void
+    {
+        header('Cache-Control: no-store');
+        header('X-Robots-Tag: noindex, nofollow');
+        if (Auth::pending2fa() === null) {
+            $this->redirect('/admin/login');
+        }
+        $this->view('admin/verification', ['pageTitle' => 'Vérification', 'error' => Session::pullFlash('error')], 'layouts/auth');
+    }
+
+    public function secondFactor(Request $r): void
+    {
+        $code = $r->post('code');
+        $code = is_string($code) ? substr(trim($code), 0, 20) : '';
+        $result = Auth::verifySecondFactor($code, $r->ip());
+        if ($result === true) {
+            $this->redirect('/admin');
+        }
+        if ($result === 'locked') {
+            Session::flash('error', 'Trop de tentatives. Réessayez dans 15 minutes.');
+            $this->redirect('/admin/login');
+        }
+        if (Auth::pending2fa() === null) {
+            Session::flash('error', 'La vérification a expiré. Reconnectez-vous.');
+            $this->redirect('/admin/login');
+        }
+        Session::flash('error', 'Code incorrect ou expiré.');
+        $this->redirect('/admin/verification');
     }
 
     public function logout(Request $r): void

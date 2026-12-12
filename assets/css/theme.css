@@ -1,0 +1,42 @@
+/* =====================================================================
+   ADCP - THEME (couleurs, polices, espacements)
+   Seul fichier à modifier pour changer l'identité visuelle du site ET de
+   l'administration : les deux le chargent. Palette reprise de l'ancien site.
+   ===================================================================== */
+:root{
+  /* Couleurs de marque (ancien site) */
+  --primary-color:#2A6B84; --primary-light:#3A8BB0; --primary-dark:#1A4B64;
+  --secondary-color:#FF6B6B; --accent-color:#4ECDC4; --success-color:#4CAF50;
+
+  /* Neutres */
+  --dark-color:#2D3436; --gray-dark:#636E72; --gray-medium:#B2BEC3; --gray-light:#DFE6E9;
+  --light-color:#F9F9F9; --white:#FFFFFF;
+
+  /* Alias utilisés par les feuilles de style du site (ne pas supprimer) */
+  --indigo-950:#102F3F; --indigo-900:var(--primary-dark); --indigo-800:var(--primary-color); --indigo-700:var(--primary-color);
+  --indigo-200:#C4DBE4; --indigo-100:#E1EEF3; --indigo-50:#F1F7F9;
+  --gold:var(--secondary-color); --gold-dark:var(--primary-color); --gold-light:#E3F0F4;
+  --green:#2E8B57; --green-light:#E6F4EC; --red:#C62828; --red-light:#FDECEA;
+  --ink:var(--dark-color); --muted:var(--gray-dark); --line:var(--gray-light); --bg:var(--light-color);
+
+  /* Typographie */
+  --font-heading:'Poppins',sans-serif; --font-body:'Inter',sans-serif;
+  --font-title:var(--font-heading);
+  --font-size-xs:.75rem; --font-size-sm:.875rem; --font-size-base:1rem; --font-size-lg:1.125rem;
+  --font-size-xl:1.25rem; --font-size-2xl:1.5rem; --font-size-3xl:1.875rem; --font-size-4xl:2.25rem; --font-size-5xl:3rem;
+
+  /* Espacements, formes, ombres */
+  --space-xs:.25rem; --space-sm:.5rem; --space-md:1rem; --space-lg:1.5rem; --space-xl:2rem; --space-2xl:3rem; --space-3xl:4rem;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-round:50%; --border-radius:8px;
+  --shadow-sm:0 2px 4px rgba(0,0,0,.1); --shadow-md:0 4px 8px rgba(0,0,0,.12); --shadow-lg:0 8px 16px rgba(0,0,0,.15);
+  --transition-fast:.2s ease; --transition-normal:.3s ease;
+  --container:1200px;
+
+  /* Photos des bandeaux (comme l'ancien site). Pour utiliser vos propres photos,
+     remplacez par url('../../Photo/ma-photo.jpg') : chemin relatif à ce fichier. */
+  --hero-home:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2070&q=80');
+  --hero-about:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1932&q=80');
+  --hero-actions:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=80');
+  --hero-news:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80');
+  --hero-contact:url('https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?auto=format&fit=crop&w=2070&q=80');
+}

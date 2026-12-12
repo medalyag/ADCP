@@ -36,4 +36,16 @@
         <?php if (isset($errors['password'])): ?><p class="field-err"><?= e($errors['password']) ?></p><?php endif; ?></div>
     <div class="form-actions"><button class="btn" type="submit">Changer le mot de passe</button></div>
 </form>
+<section class="card form">
+    <h2>Double authentification</h2>
+    <?php if (!empty($u['totp_enabled'])): ?>
+    <p><span class="badge ok">Activée</span> À retirer seulement si la personne a perdu son téléphone et ses codes de secours.</p>
+    <form method="post" action="<?= e(url('/admin/utilisateurs/' . (int) $u['id'] . '/2fa-reinitialiser')) ?>" data-confirm="Retirer la double authentification de ce compte ?">
+        <?= csrf_field() ?>
+        <div class="form-actions"><button class="btn btn-danger" type="submit">Retirer la double authentification</button></div>
+    </form>
+    <?php else: ?>
+    <p><span class="badge off">Désactivée</span> Chaque utilisateur l'active depuis la page « Mon compte ».</p>
+    <?php endif; ?>
+</section>
 <?php endif; ?>

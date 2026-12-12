@@ -14,6 +14,7 @@ $nav = [
     ['/admin/actualites', 'Actualités', 'fa-newspaper', null],
     ['/admin/messages', 'Messages', 'fa-envelope', $unread],
     ['/admin/partenariats', 'Offres de partenariat', 'fa-handshake', $newOffers],
+    ['/admin/statistiques', 'Statistiques', 'fa-chart-line', null],
 ];
 if (Auth::hasRole('admin')) {
     $nav[] = ['/admin/utilisateurs', 'Utilisateurs', 'fa-users-gear', null];
@@ -26,11 +27,15 @@ if (Auth::hasRole('admin')) {
     <meta name="robots" content="noindex, nofollow">
     <title><?= e($pageTitle ?? 'Administration') ?> | Admin ADCP</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(asset('css/theme.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
 </head>
 <body class="admin">
 <aside class="sidebar-admin">
-    <a class="brand" href="<?= e(url('/admin')) ?>"><i class="fas fa-dove"></i> ADCP Admin</a>
+    <a class="brand" href="<?= e(url('/admin')) ?>"><img src="<?= e(url('photo.jpg')) ?>" alt="" width="40" height="40"> ADCP Admin</a>
     <nav>
         <?php foreach ($nav as [$path, $label, $icon, $badge]): ?>
         <a href="<?= e(url($path)) ?>" class="<?= ($path === '/admin' ? $current === '/admin' : str_starts_with($current, $path)) ? 'active' : '' ?>">

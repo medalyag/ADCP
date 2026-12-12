@@ -6,7 +6,7 @@ DirectoryIndex index.php
     RewriteEngine On
 
     # Dossiers internes : jamais accessibles depuis le web
-    RewriteRule ^(app|config|database|storage|tests|\.git)(/|$) - [F,L]
+    RewriteRule ^(app|config|database|storage|tests|tools|docs|\.git)(/|$) - [F,L]
 
     # Fichiers caches (.env, .git, .htpasswd...) sauf .well-known
     RewriteRule (^|/)\.(?!well-known/) - [F,L]

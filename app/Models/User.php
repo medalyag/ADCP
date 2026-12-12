@@ -14,12 +14,12 @@ final class User
 
     public static function all(): array
     {
-        return Database::all('SELECT id, name, email, role, active, last_login, created_at FROM users ORDER BY created_at ASC');
+        return Database::all('SELECT id, name, email, role, active, last_login, created_at, totp_enabled FROM users ORDER BY created_at ASC');
     }
 
     public static function find(int $id): ?array
     {
-        return Database::one('SELECT id, name, email, role, active, last_login FROM users WHERE id = ?', [$id]);
+        return Database::one('SELECT id, name, email, role, active, last_login, totp_enabled FROM users WHERE id = ?', [$id]);
     }
 
     public static function create(string $name, string $email, string $hash, string $role): int

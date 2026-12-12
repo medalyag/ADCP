@@ -17,19 +17,24 @@ final class Request
     public static function capture(): self
     {
         $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+        return new self($method, self::currentPath(), $_GET, $_POST, $_FILES);
+    }
+
+    /** Chemin de la requete : sans sous-dossier, normalise, et traduit si l'adresse admin est secrete. */
+    public static function currentPath(): string
+    {
         $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
-        $path = (string) parse_url($uri, PHP_URL_PATH);
-        $path = rawurldecode($path);
+        $path = rawurldecode((string) parse_url($uri, PHP_URL_PATH));
 
         $base = rtrim((string) Config::get('base_path', ''), '/');
         if ($base !== '' && str_starts_with($path, $base)) {
             $path = substr($path, strlen($base));
         }
-        // Normalisation : pas d'octet nul, pas de "..", un seul slash initial
+        // Normalisation : pas d'octet nul, un seul slash initial, pas de slashs doubles
         $path = str_replace("\0", '', $path);
         $path = '/' . trim(preg_replace('#/+#', '/', $path) ?? '/', '/');
 
-        return new self($method, $path, $_GET, $_POST, $_FILES);
+        return AdminPath::toInternal($path);
     }
 
     public function query(string $key, mixed $default = null): mixed

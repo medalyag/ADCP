@@ -10,4 +10,6 @@ require __DIR__ . '/app/bootstrap.php';
 $router = new App\Core\Router();
 require APP_PATH . '/routes.php';
 
-$router->dispatch(App\Core\Request::capture());
+$request = App\Core\Request::capture();
+App\Core\Analytics::register($request); // statistiques anonymes, voir app/Core/Analytics.php
+$router->dispatch($request);

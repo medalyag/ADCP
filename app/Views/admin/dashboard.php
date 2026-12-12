@@ -5,6 +5,7 @@
     <a class="stat" href="<?= e(url('/admin/actualites')) ?>"><strong><?= (int) $stats['articles'] ?></strong> actualités</a>
     <a class="stat <?= $stats['unread'] ? 'hot' : '' ?>" href="<?= e(url('/admin/messages')) ?>"><strong><?= (int) $stats['unread'] ?></strong> messages non lus</a>
     <a class="stat <?= $stats['offers'] ? 'hot' : '' ?>" href="<?= e(url('/admin/partenariats')) ?>"><strong><?= (int) $stats['offers'] ?></strong> nouvelles offres</a>
+    <a class="stat" href="<?= e(url('/admin/statistiques')) ?>"><strong><?= (int) $traffic['today']['visits'] ?></strong> visites aujourd'hui <small><?= (int) $traffic['week']['visits'] ?> sur 7 jours</small></a>
 </div>
 <div class="two-col">
     <section class="card">

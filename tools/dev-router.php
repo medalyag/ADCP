@@ -10,7 +10,14 @@ $root = dirname(__DIR__);
 $path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 
 // Dossiers internes et fichiers caches : interdits
-if (preg_match('#^/(app|config|database|storage|tools)(/|$)#', $path) || preg_match('#/\.#', $path)) {
+if (preg_match('#^/(app|config|database|storage|tests|tools|docs)(/|$)#', $path) || preg_match('#/\.#', $path)) {
+    http_response_code(403);
+    echo 'Forbidden';
+    return true;
+}
+
+// Extensions sensibles (meme liste que le .htaccess)
+if (preg_match('/\.(sql|md|log|ini|dist|sh|bak|old|lock|json|yml|yaml|env|inc|example)$/i', $path)) {
     http_response_code(403);
     echo 'Forbidden';
     return true;

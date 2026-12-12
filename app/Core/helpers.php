@@ -14,6 +14,7 @@ function e(mixed $value): string
 /** URL interne (prend en compte un eventuel sous-dossier). */
 function url(string $path = ''): string
 {
+    $path = App\Core\AdminPath::toPublic('/' . ltrim($path, '/'));
     return rtrim((string) Config::get('base_path', ''), '/') . '/' . ltrim($path, '/');
 }
 
@@ -96,10 +97,5 @@ function page_script(string $path): void
 
 function current_path(): string
 {
-    $path = rawurldecode((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH));
-    $base = rtrim((string) Config::get('base_path', ''), '/');
-    if ($base !== '' && str_starts_with($path, $base)) {
-        $path = substr($path, strlen($base));
-    }
-    return '/' . trim($path, '/');
+    return App\Core\Request::currentPath();
 }

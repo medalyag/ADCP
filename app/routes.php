@@ -9,12 +9,14 @@ use App\Controllers\Admin\EventAdminController;
 use App\Controllers\Admin\MessageAdminController;
 use App\Controllers\Admin\PartnershipAdminController;
 use App\Controllers\Admin\ProjectAdminController;
+use App\Controllers\Admin\StatsController;
 use App\Controllers\Admin\UserAdminController;
 use App\Controllers\ArticleController;
 use App\Controllers\ContactController;
 use App\Controllers\EventController;
 use App\Controllers\PageController;
 use App\Controllers\PartnershipController;
+use App\Controllers\SeoController;
 use App\Controllers\ProjectController;
 
 /** @var App\Core\Router $router */
@@ -41,13 +43,21 @@ $router->post('/partenariat', [PartnershipController::class, 'send']);
 // ------------------------------------------------------------ Administration
 $router->get('/admin/login', [AuthController::class, 'showLogin']);
 $router->post('/admin/login', [AuthController::class, 'login']);
+$router->get('/robots.txt', [SeoController::class, 'robots']);
+$router->get('/sitemap.xml', [SeoController::class, 'sitemap']);
+$router->get('/admin/verification', [AuthController::class, 'showSecondFactor']);
+$router->post('/admin/verification', [AuthController::class, 'secondFactor']);
 $router->get('/admin/setup', [AuthController::class, 'showSetup']);
 $router->post('/admin/setup', [AuthController::class, 'setup']);
 $router->post('/admin/logout', [AuthController::class, 'logout'], ['auth']);
 
 $router->get('/admin', [DashboardController::class, 'index'], ['auth']);
+$router->get('/admin/statistiques', [StatsController::class, 'index'], ['auth']);
 $router->get('/admin/compte', [AccountController::class, 'show'], ['auth']);
 $router->post('/admin/compte/mot-de-passe', [AccountController::class, 'changePassword'], ['auth']);
+$router->post('/admin/compte/2fa/preparer', [AccountController::class, 'prepareTwoFactor'], ['auth']);
+$router->post('/admin/compte/2fa/activer', [AccountController::class, 'enableTwoFactor'], ['auth']);
+$router->post('/admin/compte/2fa/desactiver', [AccountController::class, 'disableTwoFactor'], ['auth']);
 
 // Contenus : projets, evenements, actualites (editeurs et administrateurs)
 foreach ([
@@ -81,3 +91,4 @@ $router->post('/admin/utilisateurs', [UserAdminController::class, 'store'], ['ro
 $router->get('/admin/utilisateurs/{id}/modifier', [UserAdminController::class, 'edit'], ['role:admin']);
 $router->post('/admin/utilisateurs/{id}', [UserAdminController::class, 'update'], ['role:admin']);
 $router->post('/admin/utilisateurs/{id}/mot-de-passe', [UserAdminController::class, 'resetPassword'], ['role:admin']);
+$router->post('/admin/utilisateurs/{id}/2fa-reinitialiser', [UserAdminController::class, 'resetTwoFactor'], ['role:admin']);

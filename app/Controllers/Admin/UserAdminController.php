@@ -8,6 +8,7 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Request;
 use App\Core\Session;
+use App\Core\TwoFactor;
 use App\Core\Validator;
 use App\Core\View;
 use App\Models\Taxonomy;
@@ -106,6 +107,20 @@ final class UserAdminController extends Controller
         Audit::log('user_password_reset', 'user', $id);
         Session::flash('success', 'Mot de passe modifié.');
         $this->redirect('/admin/utilisateurs');
+    }
+
+    /** Un admin peut retirer la 2FA d'un collegue qui a perdu son telephone ET ses codes de secours. */
+    public function resetTwoFactor(Request $r, string $id): void
+    {
+        $id = (int) $id;
+        if (User::find($id) === null) {
+            View::renderError(404);
+            return;
+        }
+        TwoFactor::disable($id);
+        Audit::log('2fa_reset_by_admin', 'user', $id);
+        Session::flash('success', 'Double authentification retirée pour cet utilisateur.');
+        $this->redirect('/admin/utilisateurs/' . $id . '/modifier');
     }
 
     private function validate(Request $r, ?int $id): array
