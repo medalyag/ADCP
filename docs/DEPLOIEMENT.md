@@ -19,7 +19,7 @@ Ces adresses doivent répondre **403 ou 404** : `/config/config.php`, `/app/boot
 Lancez aussi : `BASE=https://votre-site ADMIN_PATH=votre-secret bash tests/run.sh` (voir `tests/run.sh`).
 
 ## 3. Mise à jour d'un site déjà en ligne
-Envoyez les fichiers modifiés, puis exécutez dans phpMyAdmin, **dans l'ordre et une seule fois chacune**, les migrations de `database/migrations/` qui n'ont pas encore été appliquées :
+Envoyez les fichiers modifiés. **En local (ligne de commande)** : `php tools/migrate.php` applique les migrations avec les identifiants de `config/config.php` (une seule fois chacune, sans client `mysql`). **Sur InfinityFree** : exécutez dans phpMyAdmin (onglet SQL), dans l'ordre, les migrations de `database/migrations/` pas encore appliquées :
 - `001_double_authentification.sql` — colonnes 2FA des comptes ;
 - `002_statistiques_frequentation.sql` — table des statistiques.
 Ajoutez `admin_path` et `site_url` dans `config/config.php`. Sans `admin_path`, l'admin reste à `/admin` (déconseillé).
