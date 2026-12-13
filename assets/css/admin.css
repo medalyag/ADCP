@@ -67,6 +67,9 @@ tr:last-child td{border-bottom:0}
 tr.unread td{background:#EEF7FA;font-weight:600}
 td.actions{white-space:nowrap}td.actions form{display:inline;margin-left:.75rem}
 .tag{display:inline-block;padding:.1rem .6rem;border-radius:999px;font-size:.8rem;background:var(--gray-light);color:var(--gray-dark)}
+.tag.warn{background:#FDECEA;color:#7A1A14}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pager{display:flex;gap:1rem;align-items:center;justify-content:center;margin:1rem 0}
 .tag.ok{background:#E3F4EA;color:#14502F}
 
 /* ---- Formulaires */

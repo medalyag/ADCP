@@ -164,9 +164,19 @@ final class Auth
         header('Cache-Control: no-store, no-cache, must-revalidate, private');
         header('Pragma: no-cache');
         header('X-Robots-Tag: noindex, nofollow');
-        if (self::user() === null) {
+        $user = self::user();
+        if ($user === null) {
             Response::redirect('/admin/login');
             return false;
+        }
+        // Les administrateurs doivent activer la double authentification (desactivable dans config.php)
+        if (Config::get('require_2fa_admins', true) && $user['role'] === 'admin' && (int) ($user['totp_enabled'] ?? 0) !== 1) {
+            $allowed = ['/admin/compte', '/admin/compte/2fa/preparer', '/admin/compte/2fa/activer', '/admin/logout'];
+            if (!in_array(current_path(), $allowed, true)) {
+                Session::flash('error', 'Pour protéger les données de l\'ONG, les administrateurs doivent activer la double authentification avant de continuer.');
+                Response::redirect('/admin/compte');
+                return false;
+            }
         }
         return true;
     }

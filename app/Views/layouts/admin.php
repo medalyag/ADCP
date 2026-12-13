@@ -18,6 +18,8 @@ $nav = [
 ];
 if (Auth::hasRole('admin')) {
     $nav[] = ['/admin/utilisateurs', 'Utilisateurs', 'fa-users-gear', null];
+    $nav[] = ['/admin/activite', 'Activité', 'fa-clock-rotate-left', null];
+    $nav[] = ['/admin/sauvegarde', 'Sauvegarde', 'fa-database', null];
 }
 ?><!DOCTYPE html>
 <html lang="fr">

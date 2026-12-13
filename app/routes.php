@@ -10,6 +10,8 @@ use App\Controllers\Admin\MessageAdminController;
 use App\Controllers\Admin\PartnershipAdminController;
 use App\Controllers\Admin\ProjectAdminController;
 use App\Controllers\Admin\StatsController;
+use App\Controllers\Admin\BackupController;
+use App\Controllers\Admin\ActivityController;
 use App\Controllers\Admin\UserAdminController;
 use App\Controllers\ArticleController;
 use App\Controllers\ContactController;
@@ -52,6 +54,9 @@ $router->post('/admin/setup', [AuthController::class, 'setup']);
 $router->post('/admin/logout', [AuthController::class, 'logout'], ['auth']);
 
 $router->get('/admin', [DashboardController::class, 'index'], ['auth']);
+$router->get('/admin/sauvegarde', [BackupController::class, 'index'], ['role:admin']);
+$router->post('/admin/sauvegarde/telecharger', [BackupController::class, 'download'], ['role:admin']);
+$router->get('/admin/activite', [ActivityController::class, 'index'], ['role:admin']);
 $router->get('/admin/statistiques', [StatsController::class, 'index'], ['auth']);
 $router->get('/admin/compte', [AccountController::class, 'show'], ['auth']);
 $router->post('/admin/compte/mot-de-passe', [AccountController::class, 'changePassword'], ['auth']);

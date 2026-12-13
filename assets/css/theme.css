@@ -32,11 +32,12 @@
   --transition-fast:.2s ease; --transition-normal:.3s ease;
   --container:1200px;
 
-  /* Photos des bandeaux (comme l'ancien site). Pour utiliser vos propres photos,
-     remplacez par url('../../Photo/ma-photo.jpg') : chemin relatif à ce fichier. */
-  --hero-home:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2070&q=80');
-  --hero-about:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1932&q=80');
-  --hero-actions:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=80');
-  --hero-news:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80');
-  --hero-contact:url('https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?auto=format&fit=crop&w=2070&q=80');
+  /* Photos des bandeaux : fichiers locaux dans assets/img/hero/ (aucun site externe).
+     Sans fichier, le bandeau reste en dégradé bleu. Pour les télécharger une fois :
+     php tools/fetch-hero-images.php   -  ou déposez vos propres photos avec ces noms. */
+  --hero-home:url('../img/hero/home.jpg');
+  --hero-about:url('../img/hero/about.jpg');
+  --hero-actions:url('../img/hero/actions.jpg');
+  --hero-news:url('../img/hero/news.jpg');
+  --hero-contact:url('../img/hero/contact.jpg');
 }
