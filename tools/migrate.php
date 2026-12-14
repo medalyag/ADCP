@@ -62,6 +62,7 @@ foreach ($files as $file) {
     $already = match (true) {
         str_starts_with($name, '001_') => $has('users', 'totp_enabled'),
         str_starts_with($name, '002_') => $has('page_views'),
+        str_starts_with($name, '003_') => $has('team_members'),
         default => false,
     };
     if (!$already) {

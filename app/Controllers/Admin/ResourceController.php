@@ -31,6 +31,10 @@ abstract class ResourceController extends Controller
     {
     }
 
+    protected function afterDelete(int $id): void
+    {
+    }
+
     protected function defaults(): array
     {
         return [];
@@ -90,6 +94,7 @@ abstract class ResourceController extends Controller
         }
         $model::delete((int) $id);
         Uploader::delete($row['image'] ?? null);
+        $this->afterDelete((int) $id);
         Audit::log('delete', $c['key'], (int) $id);
         Session::flash('success', ucfirst($c['singular']) . ' supprimé.');
         $this->redirect('/admin/' . $c['key']);

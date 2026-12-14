@@ -29,8 +29,11 @@
         ?></td>
         <?php endforeach; ?>
         <td class="actions">
+            <?php foreach ($c['extra_actions'] ?? [] as $suffix => $label): ?>
+                <a href="<?= e(url('/admin/' . $c['key'] . '/' . (int) $row['id'] . '/' . $suffix)) ?>"><?= e($label) ?></a>
+            <?php endforeach; ?>
             <a href="<?= e(url('/admin/' . $c['key'] . '/' . (int) $row['id'] . '/modifier')) ?>">Modifier</a>
-            <form method="post" action="<?= e(url('/admin/' . $c['key'] . '/' . (int) $row['id'] . '/supprimer')) ?>" data-confirm="Supprimer définitivement « <?= e($row['title']) ?> » ?">
+            <form method="post" action="<?= e(url('/admin/' . $c['key'] . '/' . (int) $row['id'] . '/supprimer')) ?>" data-confirm="Supprimer définitivement « <?= e($row['title'] ?? $row['name'] ?? '') ?> » ?">
                 <?= csrf_field() ?>
                 <button type="submit" class="link-btn danger">Supprimer</button>
             </form>

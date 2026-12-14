@@ -14,6 +14,7 @@ final class Uploader
     private const MAX_BYTES = 3 * 1024 * 1024;
     private const MAX_DIM = 6000;
     private const MAX_WIDTH = 1600;
+    private const THUMB_WIDTH = 480;
     private const TYPES = [
         'image/jpeg' => 'jpg',
         'image/png'  => 'png',
@@ -66,13 +67,24 @@ final class Uploader
         }
 
         $ext = self::TYPES[$mime];
-        $name = bin2hex(random_bytes(16)) . '.' . $ext;
+        $base = bin2hex(random_bytes(16));
+        $name = $base . '.' . $ext;
         $target = UPLOAD_PATH . '/' . $name;
-        $ok = match ($ext) {
-            'jpg' => imagejpeg($src, $target, 85),
-            'png' => imagepng($src, $target, 6),
-            'webp' => function_exists('imagewebp') && imagewebp($src, $target, 82),
-        };
+        $ok = self::write($src, $ext, $target, $ext === 'jpg' ? 85 : 82);
+
+        // Miniature (480 px) : pages plus legeres sur les connexions lentes
+        if ($ok) {
+            $tw = imagesx($src);
+            $th = imagesy($src);
+            if ($tw > self::THUMB_WIDTH) {
+                $thumb = imagecreatetruecolor(self::THUMB_WIDTH, (int) round($th * self::THUMB_WIDTH / $tw));
+                imagealphablending($thumb, false);
+                imagesavealpha($thumb, true);
+                imagecopyresampled($thumb, $src, 0, 0, 0, 0, self::THUMB_WIDTH, imagesy($thumb), $tw, $th);
+                self::write($thumb, $ext, UPLOAD_PATH . '/' . $base . '-t.' . $ext, 80);
+                imagedestroy($thumb);
+            }
+        }
         imagedestroy($src);
         if (!$ok) {
             throw new UploadException("Impossible d'enregistrer l'image.");
@@ -81,10 +93,21 @@ final class Uploader
         return $name;
     }
 
+    private static function write(\GdImage $img, string $ext, string $path, int $quality): bool
+    {
+        return match ($ext) {
+            'jpg' => imagejpeg($img, $path, $quality),
+            'png' => imagepng($img, $path, 6),
+            'webp' => function_exists('imagewebp') && imagewebp($img, $path, $quality),
+            default => false,
+        };
+    }
+
     public static function delete(?string $name): void
     {
         if ($name !== null && preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $name)) {
             @unlink(UPLOAD_PATH . '/' . $name);
+            @unlink(UPLOAD_PATH . '/' . preg_replace('/\.(jpg|png|webp)$/', '-t.$1', $name));
         }
     }
 }

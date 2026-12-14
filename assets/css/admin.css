@@ -137,3 +137,10 @@ svg.chart .dot{fill:#fff;stroke:var(--secondary-color);stroke-width:2}
 
 @media(max-width:860px){body.admin{flex-direction:column}.sidebar-admin{width:100%;height:auto;position:static}.sidebar-admin nav{display:flex;flex-wrap:wrap}.sidebar-admin nav a{padding:.5rem .9rem}.admin-main{padding:1rem}.two-col{grid-template-columns:1fr}.bars li{grid-template-columns:1fr auto}.bars-track{grid-column:1/-1;order:3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- Indicateurs, galerie ---- */
+.grid-fields { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.indicator-form { margin-bottom: .5rem; }
+.admin-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); margin-top: 1rem; }
+.admin-gallery figure { margin: 0; padding: .5rem; }
+.admin-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }

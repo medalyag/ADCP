@@ -14,6 +14,7 @@
         <?php endif; ?>
         <p class="detail-lead"><?= e($event['summary']) ?></p>
         <?php if ($event['description']): ?><div class="detail-body"><?= text_to_html($event['description']) ?></div><?php endif; ?>
+        <?php $gallery = \App\Models\Gallery::for('evenements', (int) $event['id']); require APP_PATH . '/Views/partials/gallery.php'; ?>
         <p><a href="<?= e(url('/evenements')) ?>" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Tous les événements</a></p>
     </div>
 </section>

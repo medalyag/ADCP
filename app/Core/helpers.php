@@ -25,6 +25,18 @@ function asset(string $path): string
 }
 
 /** URL d'une image televersee. Valide le nom pour eviter toute surprise. */
+/** Miniature si elle existe (images recentes), sinon image d'origine. */
+function upload_thumb_url(?string $file): string
+{
+    if ($file !== null && preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $file)) {
+        $thumb = preg_replace('/\.(jpg|png|webp)$/', '-t.$1', $file);
+        if (is_file(UPLOAD_PATH . '/' . $thumb)) {
+            return url('uploads/' . $thumb);
+        }
+    }
+    return upload_url($file);
+}
+
 function upload_url(?string $file): string
 {
     if ($file === null || !preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $file)) {

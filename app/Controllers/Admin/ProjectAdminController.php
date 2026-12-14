@@ -11,7 +11,8 @@ final class ProjectAdminController extends ResourceController
     protected function config(): array
     {
         return [
-            'key' => 'projets', 'title' => 'Projets', 'singular' => 'projet', 'model' => Project::class,
+            'key' => 'projets', 'title' => 'Projets', 'extra_actions' => ['indicateurs' => 'Indicateurs', 'galerie' => 'Galerie'],
+            'singular' => 'projet', 'model' => Project::class,
             'columns' => ['title' => 'Titre', 'domain' => ['Domaine', Taxonomy::DOMAINS, 'label'], 'status' => ['Statut', Taxonomy::PROJECT_STATUS], 'is_published' => 'Publié'],
             'fields' => [
                 'title' => ['label' => 'Titre', 'type' => 'text', 'rules' => 'required|min:3|max:200'],
@@ -26,6 +27,11 @@ final class ProjectAdminController extends ResourceController
                 'is_published' => ['label' => 'Publié sur le site', 'type' => 'checkbox', 'rules' => 'bool'],
             ],
         ];
+    }
+
+    protected function afterDelete(int $id): void
+    {
+        \App\Models\Gallery::deleteAllFor('projets', $id);
     }
 
     protected function defaults(): array

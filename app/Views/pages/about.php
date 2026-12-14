@@ -179,38 +179,19 @@
             </div>
             
             <div class="team-grid">
-                
-                <!-- Directrice Exécutive -->
+                <?php foreach (\App\Models\TeamMember::published() as $m):
+                    $photo = $m['image'] ? upload_thumb_url($m['image']) : ($m['legacy_photo'] && preg_match('#^Photo/[A-Za-z0-9_.-]+$#', $m['legacy_photo']) ? url($m['legacy_photo']) : url('photo.jpg')); ?>
                 <div class="team-member">
-                    <div class="member-photo">
-                        <img src="<?= url('Photo/LaBlanche.jpeg') ?>" alt="Fadimata Wallet Abdallah">
-                    </div>
+                    <div class="member-photo"><img src="<?= e($photo) ?>" alt="<?= e($m['name']) ?>" loading="lazy"></div>
                     <div class="member-info">
-                        <h3>Fadimata Wallet Abdallah</h3>
-                        <span class="member-role">Directrice Exécutive</span>
-                        <p class="member-description">Responsable de la mise en œuvre des programmes et de la coordination des projets.</p>
-                        <div class="member-contact">
-                            <i class="fas fa-envelope"></i> adcp@ong-adcp.org
-                        </div>
+                        <h3><?= e($m['name']) ?></h3>
+                        <span class="member-role"><?= e($m['role']) ?></span>
+                        <?php if ($m['description']): ?><p class="member-description"><?= e($m['description']) ?></p><?php endif; ?>
+                        <?php if ($m['contact']): ?><div class="member-contact"><i class="fas fa-envelope"></i> <?= e($m['contact']) ?></div><?php endif; ?>
                     </div>
                 </div>
-                
-                <!-- RAF -->
-                <div class="team-member">
-                    <div class="member-photo">
-                        <img src="<?= url('Photo/Aminata.jpeg') ?>" alt="Aminata Diakité">
-                    </div>
-                    <div class="member-info">
-                        <h3>Aminata Diakité</h3>
-                        <span class="member-role">Responsable Administratif et Financier</span>
-                        <p class="member-description">Gestion administrative, financière et rapportage des activités de l'association.</p>
-                        <div class="member-contact">
-                            <i class="fas fa-file-invoice"></i> Gère les rapports d'activités
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Coordinateur Terrain -->
+                <?php endforeach; ?>
+<!-- Coordinateur Terrain -->
             
             </div>
             

@@ -25,7 +25,7 @@
             <?php elseif ($type === 'datetime'): ?>
                 <input type="datetime-local" id="f_<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($val) ?>">
             <?php elseif ($type === 'number'): ?>
-                <input type="number" id="f_<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($val) ?>" min="1" max="120">
+                <input type="number" id="f_<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($val) ?>" min="<?= (int) ($f['min'] ?? 1) ?>" max="<?= (int) ($f['max'] ?? 120) ?>">
             <?php elseif ($type === 'image'): ?>
                 <?php if ($row && $row['image']): ?>
                     <img class="thumb" src="<?= e(upload_url($row['image'])) ?>" alt="Image actuelle">

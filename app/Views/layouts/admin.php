@@ -14,10 +14,13 @@ $nav = [
     ['/admin/actualites', 'Actualités', 'fa-newspaper', null],
     ['/admin/messages', 'Messages', 'fa-envelope', $unread],
     ['/admin/partenariats', 'Offres de partenariat', 'fa-handshake', $newOffers],
+    ['/admin/documents', 'Documents', 'fa-file-lines', null],
+    ['/admin/equipe', 'Équipe', 'fa-people-group', null],
     ['/admin/statistiques', 'Statistiques', 'fa-chart-line', null],
 ];
 if (Auth::hasRole('admin')) {
     $nav[] = ['/admin/utilisateurs', 'Utilisateurs', 'fa-users-gear', null];
+    $nav[] = ['/admin/parametres', 'Paramètres', 'fa-sliders', null];
     $nav[] = ['/admin/activite', 'Activité', 'fa-clock-rotate-left', null];
     $nav[] = ['/admin/sauvegarde', 'Sauvegarde', 'fa-database', null];
 }

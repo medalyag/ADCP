@@ -21,6 +21,19 @@ $d = Taxonomy::DOMAINS[$project['domain']] ?? null;
         <?php endif; ?>
         <p class="detail-lead"><?= e($project['summary']) ?></p>
         <?php if ($project['description']): ?><div class="detail-body"><?= text_to_html($project['description']) ?></div><?php endif; ?>
+        <?php $indicators = \App\Models\Indicator::forProject((int) $project['id']); if ($indicators): ?>
+        <h2>Résultats suivis</h2>
+        <div class="indicators">
+        <?php foreach ($indicators as $i): $pct = \App\Models\Indicator::progress($i); $u = $i['unit'] ? ' ' . $i['unit'] : ''; ?>
+            <div class="indicator">
+                <div class="indicator-head"><strong><?= e($i['label']) ?></strong><span><?= e(rtrim(rtrim((string) $i['current'], '0'), '.')) ?> / <?= e(rtrim(rtrim((string) $i['target'], '0'), '.')) ?><?= e($u) ?></span></div>
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $pct ?>" aria-label="<?= e($i['label']) ?>"><span style="width: <?= $pct ?>%"></span></div>
+                <?php if ($i['source']): ?><small class="muted">Source : <?= e($i['source']) ?></small><?php endif; ?>
+            </div>
+        <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        <?php $gallery = \App\Models\Gallery::for('projets', (int) $project['id']); require APP_PATH . '/Views/partials/gallery.php'; ?>
         <p><a href="<?= e(url('/actions')) ?>" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Tous nos projets</a></p>
     </div>
 </section>

@@ -35,6 +35,8 @@
                     <li><a href="<?= e(url('/a-propos')) ?>">À propos</a></li>
                     <li><a href="<?= e(url('/actions')) ?>">Nos projets</a></li>
                     <li><a href="<?= e(url('/partenariat')) ?>">Devenir partenaire</a></li>
+                    <li><a href="<?= e(url('/documents')) ?>">Documents</a></li>
+                    <li><a href="<?= e(url('/soutenir')) ?>">Soutenir l'ADCP</a></li>
                     <li><a href="<?= e(url('/contact')) ?>">Contact</a></li>
                 </ul>
             </div>

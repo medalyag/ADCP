@@ -5,7 +5,7 @@ namespace App\Core;
 
 /**
  * Validation cote serveur (la validation JavaScript n'est qu'un confort).
- * Regles : required | email | min:n | max:n | in:a,b | date | datetime | int | phone | url | bool
+ * Regles : required | email | min:n | max:n | decimal | in:a,b | date | datetime | int | phone | url | bool
  */
 final class Validator
 {
@@ -38,6 +38,7 @@ final class Validator
                     'max' => mb_strlen($value) <= (int) $arg ? null : "$label ne doit pas dépasser $arg caractères.",
                     'in' => in_array($value, explode(',', (string) $arg), true) ? null : "$label contient une valeur non autorisée.",
                     'int' => preg_match('/^\d{1,9}$/', $value) ? null : "$label doit être un nombre entier.",
+                    'decimal' => preg_match('/^\d{1,10}([.,]\d{1,2})?$/', $value) ? null : "$label doit être un nombre positif (ex. 125 ou 12,5).",
                     'date' => self::validDate($value, 'Y-m-d') ? null : "$label n'est pas une date valide.",
                     'datetime' => self::validDate($value, 'Y-m-d\TH:i') ? null : "$label n'est pas une date valide.",
                     'phone' => preg_match('/^\+?[0-9 ().-]{6,25}$/', $value) ? null : "$label n'est pas un numéro valide.",

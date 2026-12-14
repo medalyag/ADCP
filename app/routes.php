@@ -20,6 +20,13 @@ use App\Controllers\PageController;
 use App\Controllers\PartnershipController;
 use App\Controllers\SeoController;
 use App\Controllers\ProjectController;
+use App\Controllers\DocumentController;
+use App\Controllers\SupportController;
+use App\Controllers\Admin\DocumentAdminController;
+use App\Controllers\Admin\GalleryAdminController;
+use App\Controllers\Admin\IndicatorAdminController;
+use App\Controllers\Admin\SettingsController;
+use App\Controllers\Admin\TeamAdminController;
 
 /** @var App\Core\Router $router */
 
@@ -35,6 +42,10 @@ $router->get('/actualites/{slug}', [ArticleController::class, 'show']);
 
 $router->get('/evenements', [EventController::class, 'index']);
 $router->get('/evenements/{slug}', [EventController::class, 'show']);
+
+$router->get('/documents', [DocumentController::class, 'index']);
+$router->get('/documents/{id}/telecharger', [DocumentController::class, 'download']);
+$router->get('/soutenir', [SupportController::class, 'index']);
 
 $router->get('/contact', [ContactController::class, 'show']);
 $router->post('/contact', [ContactController::class, 'send']);
@@ -69,6 +80,8 @@ foreach ([
     'projets' => ProjectAdminController::class,
     'evenements' => EventAdminController::class,
     'actualites' => ArticleAdminController::class,
+    'documents' => DocumentAdminController::class,
+    'equipe' => TeamAdminController::class,
 ] as $key => $controller) {
     $router->get("/admin/$key", [$controller, 'index'], ['auth']);
     $router->get("/admin/$key/nouveau", [$controller, 'create'], ['auth']);
@@ -77,6 +90,18 @@ foreach ([
     $router->post("/admin/$key/{id}", [$controller, 'update'], ['auth']);
     $router->post("/admin/$key/{id}/supprimer", [$controller, 'destroy'], ['auth']);
 }
+
+// Indicateurs de suivi-evaluation et galeries photo
+$router->get('/admin/projets/{id}/indicateurs', [IndicatorAdminController::class, 'index'], ['auth']);
+$router->post('/admin/projets/{id}/indicateurs', [IndicatorAdminController::class, 'store'], ['auth']);
+$router->post('/admin/projets/{id}/indicateurs/{iid}', [IndicatorAdminController::class, 'update'], ['auth']);
+$router->post('/admin/projets/{id}/indicateurs/{iid}/supprimer', [IndicatorAdminController::class, 'destroy'], ['auth']);
+$router->get('/admin/{type}/{id}/galerie', [GalleryAdminController::class, 'index'], ['auth']);
+$router->post('/admin/{type}/{id}/galerie', [GalleryAdminController::class, 'store'], ['auth']);
+$router->post('/admin/{type}/{id}/galerie/{imageId}/supprimer', [GalleryAdminController::class, 'destroy'], ['auth']);
+
+$router->get('/admin/parametres', [SettingsController::class, 'index'], ['role:admin']);
+$router->post('/admin/parametres', [SettingsController::class, 'update'], ['role:admin']);
 
 // Messages et offres de partenariat
 $router->get('/admin/messages', [MessageAdminController::class, 'index'], ['auth']);

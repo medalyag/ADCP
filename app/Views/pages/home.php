@@ -16,15 +16,15 @@
             
             <div class="hero-stats">
                 <div class="stat-card">
-                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-number" data-count="<?= (int) \App\Models\Setting::get('stat_regions') ?>">0</div>
                     <div class="stat-label">Régions d'intervention</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-number" data-count="<?= (int) \App\Models\Setting::get('stat_domains') ?>">0</div>
                     <div class="stat-label">Domaines d'action</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number" data-count="10000">0</div>
+                    <div class="stat-number" data-count="<?= (int) \App\Models\Setting::get('stat_beneficiaries') ?>">0</div>
                     <div class="stat-label">Bénéficiaires directs</div>
                 </div>
             </div>

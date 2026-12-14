@@ -43,6 +43,7 @@ $current = current_path();
                 <li><a href="<?= e(url('/actions')) ?>" class="nav-link <?= is_active('/actions', $current) ?>">Nos Actions</a></li>
                 <li><a href="<?= e(url('/actualites')) ?>" class="nav-link <?= is_active('/actualites', $current) ?>">Actualités</a></li>
                 <li><a href="<?= e(url('/evenements')) ?>" class="nav-link <?= is_active('/evenements', $current) ?>">Événements</a></li>
+                <li><a href="<?= e(url('/documents')) ?>" class="nav-link <?= is_active('/documents', $current) ?>">Documents</a></li>
                 <li><a href="<?= e(url('/contact')) ?>" class="nav-link <?= is_active('/contact', $current) ?>">Contact</a></li>
             </ul>
         </div>
@@ -53,6 +54,9 @@ $current = current_path();
     </main>
 
 <?php require APP_PATH . '/Views/layouts/footer.php'; ?>
+<?php $wa = preg_replace('/\D/', '', \App\Models\Setting::get('whatsapp_number')); if (preg_match('/^\d{8,15}$/', $wa)): ?>
+    <a class="whatsapp-float" href="https://wa.me/<?= e($wa) ?>" target="_blank" rel="noopener noreferrer" aria-label="Nous écrire sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+<?php endif; ?>
     <script src="<?= e(asset('js/main.js')) ?>"></script>
 <?php foreach (App\Core\View::scripts() as $script): ?>
     <script src="<?= e(asset($script)) ?>"></script>

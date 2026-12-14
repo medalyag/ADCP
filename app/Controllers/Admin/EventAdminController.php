@@ -10,7 +10,8 @@ final class EventAdminController extends ResourceController
     protected function config(): array
     {
         return [
-            'key' => 'evenements', 'title' => 'Événements', 'singular' => 'événement', 'model' => Event::class,
+            'key' => 'evenements', 'title' => 'Événements', 'extra_actions' => ['galerie' => 'Galerie'],
+            'singular' => 'événement', 'model' => Event::class,
             'columns' => ['title' => 'Titre', 'location' => 'Lieu', 'starts_at' => ['Début', 'datetime'], 'is_published' => 'Publié'],
             'fields' => [
                 'title' => ['label' => 'Titre', 'type' => 'text', 'rules' => 'required|min:3|max:200'],
@@ -23,6 +24,11 @@ final class EventAdminController extends ResourceController
                 'is_published' => ['label' => 'Publié sur le site', 'type' => 'checkbox', 'rules' => 'bool'],
             ],
         ];
+    }
+
+    protected function afterDelete(int $id): void
+    {
+        \App\Models\Gallery::deleteAllFor('evenements', $id);
     }
 
     protected function defaults(): array

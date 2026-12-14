@@ -67,3 +67,21 @@ textarea.form-control{min-height:150px;resize:vertical}
 .success-message i{font-size:1.6rem;color:var(--green)}
 .success-message h3{margin:0;font-size:1.05rem;color:#14502F!important}
 .search-summary{color:var(--gray-dark);margin:0 0 1rem}
+
+/* ---- Documents, soutien, indicateurs, galerie, WhatsApp ---- */
+.doc-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .75rem; }
+.doc-list li { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fff; border: 1px solid #e3e8ea; border-radius: 10px; flex-wrap: wrap; }
+.doc-list li > i { color: var(--primary); font-size: 1.5rem; }
+.doc-list li > div { flex: 1 1 14rem; }
+.support-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1.5rem 0; }
+.support-grid .card { background: #fff; border: 1px solid #e3e8ea; border-radius: 10px; padding: 1.25rem; }
+.support-grid h2 { font-size: 1.1rem; color: var(--primary); }
+.indicators { display: grid; gap: 1rem; margin: 1rem 0 2rem; }
+.indicator-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.progress { height: 10px; background: #e3e8ea; border-radius: 99px; overflow: hidden; margin: .4rem 0; }
+.progress span { display: block; height: 100%; background: var(--primary); }
+.gallery { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin: 1rem 0 2rem; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+.gallery figcaption { font-size: .85rem; color: var(--gray-dark); margin-top: .25rem; }
+.whatsapp-float { position: fixed; right: 1rem; bottom: 1rem; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 50; }
+.whatsapp-float:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
