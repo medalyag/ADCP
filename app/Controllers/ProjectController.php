@@ -25,6 +25,6 @@ final class ProjectController extends Controller
             View::renderError(404);
             return;
         }
-        $this->view('pages/project', ['pageTitle' => $project['title'], 'project' => $project]);
+        $this->view('pages/project', ['pageTitle' => $project['title'], 'project' => $project, 'metaDescription' => mb_substr((string) $project['summary'], 0, 200), 'ogImage' => og_image($project['image'] ?? null)]);
     }
 }

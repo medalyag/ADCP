@@ -91,6 +91,8 @@ CREATE TABLE IF NOT EXISTS messages (
     region     VARCHAR(30) NULL,
     message    TEXT NOT NULL,
     is_read    TINYINT(1) NOT NULL DEFAULT 0,
+    status     ENUM('new','in_progress','done') NOT NULL DEFAULT 'new',
+    admin_note TEXT NULL,
     created_at DATETIME NOT NULL,
     PRIMARY KEY (id),
     KEY idx_messages_read (is_read, created_at)

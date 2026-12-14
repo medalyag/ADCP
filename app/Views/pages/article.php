@@ -20,7 +20,7 @@ $c = Taxonomy::ARTICLE_CATEGORIES[$article['category']] ?? null;
             <img class="detail-image" src="<?= e(upload_url($article['image'])) ?>" alt="<?= e($article['title']) ?>">
         <?php endif; ?>
         <p class="detail-lead"><?= e($article['excerpt']) ?></p>
-        <div class="detail-body"><?= text_to_html((string) $article['body']) ?></div>
+        <div class="detail-body"><?= rich_text((string) $article['body']) ?></div>
         <p><a href="<?= e(url('/actualites')) ?>" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Toutes les actualités</a></p>
     </div>
 </section>

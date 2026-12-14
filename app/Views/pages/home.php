@@ -2,14 +2,14 @@
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="hero-text">
-                <h1 class="hero-title">Association pour le Développement et la Consolidation de la Paix</h1>
-                <p class="hero-subtitle">ONG malienne intervenant dans 15 régions du Mali pour la paix, la sécurité, le développement local et la protection des droits humains.</p>
+                <h1 class="hero-title"><?= e(t('Association pour le Développement et la Consolidation de la Paix')) ?></h1>
+                <p class="hero-subtitle"><?= e(t('ONG malienne intervenant dans 15 régions du Mali pour la paix, la sécurité, le développement local et la protection des droits humains.')) ?></p>
                 <div class="hero-buttons">
                     <a href="<?= url('/partenariat') ?>" class="btn btn-primary btn-lg">
-                        <i class="fas fa-hand-holding-heart"></i> Devenir partenaire
+                        <i class="fas fa-hand-holding-heart"></i> <?= e(t('Devenir partenaire')) ?>
                     </a>
                     <a href="<?= url('/actions') ?>" class="btn btn-secondary btn-lg">
-                        <i class="fas fa-play-circle"></i> Voir nos projets
+                        <i class="fas fa-play-circle"></i> <?= e(t('Voir nos projets')) ?>
                     </a>
                 </div>
             </div>
@@ -17,15 +17,15 @@
             <div class="hero-stats">
                 <div class="stat-card">
                     <div class="stat-number" data-count="<?= (int) \App\Models\Setting::get('stat_regions') ?>">0</div>
-                    <div class="stat-label">Régions d'intervention</div>
+                    <div class="stat-label"><?= e(t("Régions d'intervention")) ?></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number" data-count="<?= (int) \App\Models\Setting::get('stat_domains') ?>">0</div>
-                    <div class="stat-label">Domaines d'action</div>
+                    <div class="stat-label"><?= e(t("Domaines d'action")) ?></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number" data-count="<?= (int) \App\Models\Setting::get('stat_beneficiaries') ?>">0</div>
-                    <div class="stat-label">Bénéficiaires directs</div>
+                    <div class="stat-label"><?= e(t('Bénéficiaires directs')) ?></div>
                 </div>
             </div>
         </div>

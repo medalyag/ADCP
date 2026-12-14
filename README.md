@@ -6,6 +6,7 @@ PHP natif (8.0+), MySQL/MariaDB, architecture MVC avec routeur. Compatible Infin
 ## En bref
 - **Site public** : accueil, qui sommes-nous, actions/projets, actualités, événements, contact, partenariat.
 - **Administration cachée** : adresse secrète (`admin_path`), comptes avec rôles (admin / éditeur), double authentification, gestion des projets, événements, actualités, messages, offres de partenariat.
+- **Contenus** : documents, indicateurs de suivi‑évaluation, galeries photo, équipe, page « Soutenir », version anglaise (`/en`, interface seulement).
 - **Statistiques de fréquentation** sans cookie ni IP, dans l'admin.
 - **Design** : palette et polices dans un seul fichier, `assets/css/theme.css`.
 

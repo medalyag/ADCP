@@ -21,7 +21,11 @@ Lancez aussi : `BASE=https://votre-site ADMIN_PATH=votre-secret bash tests/run.s
 ## 3. Mise à jour d'un site déjà en ligne
 Envoyez les fichiers modifiés. **En local (ligne de commande)** : `php tools/migrate.php` applique les migrations avec les identifiants de `config/config.php` (une seule fois chacune, sans client `mysql`). **Sur InfinityFree** : exécutez dans phpMyAdmin (onglet SQL), dans l'ordre, les migrations de `database/migrations/` pas encore appliquées :
 - `001_double_authentification.sql` — colonnes 2FA des comptes ;
-- `002_statistiques_frequentation.sql` — table des statistiques.
+- `002_statistiques_frequentation.sql` — table des statistiques ;
+- `003_fonctionnalites.sql` — paramètres, documents, indicateurs, galerie, équipe ;
+- `004_suivi_messages.sql` — statut et note interne des messages.
+Puis dans l'admin : **Paramètres** (compteurs de l'accueil, WhatsApp, page « Soutenir »), **Utilisateurs** (activez la 2FA : elle est obligatoire pour les administrateurs).
+**Photos de bandeau** : en local, `php tools/fetch-hero-images.php` télécharge les 5 photos dans `assets/img/hero/` ; envoyez ce dossier sur le serveur (sans elles, le bandeau est un dégradé bleu).
 Ajoutez `admin_path` et `site_url` dans `config/config.php`. Sans `admin_path`, l'admin reste à `/admin` (déconseillé).
 
 ## 4. Limites d'InfinityFree

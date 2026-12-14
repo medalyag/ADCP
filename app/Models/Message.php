@@ -30,6 +30,11 @@ final class Message
         Database::run('UPDATE messages SET is_read = ? WHERE id = ?', [$read ? 1 : 0, $id]);
     }
 
+    public static function setFollowUp(int $id, string $status, ?string $note): void
+    {
+        Database::run('UPDATE messages SET status = ?, admin_note = ? WHERE id = ?', [$status, $note, $id]);
+    }
+
     public static function delete(int $id): void
     {
         Database::run('DELETE FROM messages WHERE id = ?', [$id]);

@@ -1,5 +1,5 @@
 <?php use App\Models\Taxonomy; ?>
-<div class="page-head"><h1>Offres de partenariat</h1></div>
+<div class="page-head"><h1>Offres de partenariat</h1><form method="post" action="<?= e(url('/admin/partenariats/export')) ?>"><?= csrf_field() ?><button class="btn btn-outline" type="submit"><i class="fas fa-file-csv"></i> Exporter (CSV)</button></form></div>
 <p class="filters">
     <a href="<?= e(url('/admin/partenariats')) ?>" class="<?= $status === null ? 'active' : '' ?>">Toutes</a>
     <?php foreach (Taxonomy::PARTNER_STATUS as $k => $l): ?>

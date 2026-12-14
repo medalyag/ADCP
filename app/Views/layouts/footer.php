@@ -8,8 +8,8 @@
                     A.D.C.P
                 </h3>
                 <p class="footer-description">
-                    Association pour le Développement et la Consolidation de la Paix. 
-                    ONG malienne signataire de l'Accord-cadre N°0.0.2.1.8.5 avec l'État du Mali.
+                    <?= e(t('Association pour le Développement et la Consolidation de la Paix')) ?>.
+                    <?= e(t("ONG malienne signataire de l'Accord-cadre N°0.0.2.1.8.5 avec l'État du Mali.")) ?>
                 </p>
                 <div class="social-links">
                     <a href="#" class="social-link" aria-label="Facebook">
@@ -29,38 +29,38 @@
 
             <!-- Colonne 2 : Liens rapides -->
             <div class="footer-col">
-                <h4 class="footer-title">Liens rapides</h4>
+                <h4 class="footer-title"><?= e(t('Liens rapides')) ?></h4>
                 <ul class="footer-links">
-                    <li><a href="<?= e(url('/')) ?>">Accueil</a></li>
-                    <li><a href="<?= e(url('/a-propos')) ?>">À propos</a></li>
-                    <li><a href="<?= e(url('/actions')) ?>">Nos projets</a></li>
-                    <li><a href="<?= e(url('/partenariat')) ?>">Devenir partenaire</a></li>
+                    <li><a href="<?= e(url('/')) ?>"><?= e(t('Accueil')) ?></a></li>
+                    <li><a href="<?= e(url('/a-propos')) ?>"><?= e(t('À propos')) ?></a></li>
+                    <li><a href="<?= e(url('/actions')) ?>"><?= e(t('Nos projets')) ?></a></li>
+                    <li><a href="<?= e(url('/partenariat')) ?>"><?= e(t('Devenir partenaire')) ?></a></li>
                     <li><a href="<?= e(url('/documents')) ?>">Documents</a></li>
-                    <li><a href="<?= e(url('/soutenir')) ?>">Soutenir l'ADCP</a></li>
-                    <li><a href="<?= e(url('/contact')) ?>">Contact</a></li>
+                    <li><a href="<?= e(url('/soutenir')) ?>"><?= e(t("Soutenir l'ADCP")) ?></a></li>
+                    <li><a href="<?= e(url('/contact')) ?>"><?= e(t('Contact')) ?></a></li>
                 </ul>
             </div>
 
             <!-- Colonne 3 : Domaines d'action -->
             <div class="footer-col">
-                <h4 class="footer-title">Domaines d'action</h4>
+                <h4 class="footer-title"><?= e(t("Domaines d'action")) ?></h4>
                 <ul class="footer-links">
-                    <li><a href="<?= e(url('/actions')) ?>#securite">Sécurité & Paix</a></li>
-                    <li><a href="<?= e(url('/actions')) ?>#developpement">Développement Local</a></li>
-                    <li><a href="<?= e(url('/actions')) ?>#femmes">Autonomisation des Femmes</a></li>
-                    <li><a href="<?= e(url('/actions')) ?>#hydraulique">Hydraulique & Eau</a></li>
-                    <li><a href="<?= e(url('/actions')) ?>#education">Éducation & Formation</a></li>
+                    <li><a href="<?= e(url('/actions')) ?>#securite"><?= e(t('Sécurité & Paix')) ?></a></li>
+                    <li><a href="<?= e(url('/actions')) ?>#developpement"><?= e(t('Développement Local')) ?></a></li>
+                    <li><a href="<?= e(url('/actions')) ?>#femmes"><?= e(t('Autonomisation des Femmes')) ?></a></li>
+                    <li><a href="<?= e(url('/actions')) ?>#hydraulique"><?= e(t('Hydraulique & Eau')) ?></a></li>
+                    <li><a href="<?= e(url('/actions')) ?>#education"><?= e(t('Éducation & Formation')) ?></a></li>
                 </ul>
             </div>
 
             <!-- Colonne 4 : Contact & Adresse -->
             <div class="footer-col">
-                <h4 class="footer-title">Contactez-nous</h4>
+                <h4 class="footer-title"><?= e(t('Contactez-nous')) ?></h4>
                 <div class="contact-info">
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
-                            <strong>Siège social :</strong><br>
+                            <strong><?= e(t('Siège social :')) ?></strong><br>
                             Sébougou, Commune Rurale de Sébougou<br>
                             Région de Ségou, Mali
                         </div>
@@ -68,7 +68,7 @@
                     <div class="contact-item">
                         <i class="fas fa-phone"></i>
                         <div>
-                            <strong>Téléphone :</strong><br>
+                            <strong><?= e(t('Téléphone :')) ?></strong><br>
                             (+223) 76 02 33 50<br>
                             (+223) 66 02 33 50
                         </div>
@@ -76,7 +76,7 @@
                     <div class="contact-item">
                         <i class="fas fa-envelope"></i>
                         <div>
-                            <strong>Email :</strong><br>
+                            <strong><?= e(t('Email :')) ?></strong><br>
                             adcp@ong-adcp.org
                         </div>
                     </div>
@@ -86,9 +86,9 @@
 
         <div class="footer-bottom">
             <div class="footer-copyright">
-                <p>&copy; <?= date('Y') ?> Association pour le Développement et la Consolidation de la Paix (A.D.C.P). Tous droits réservés.</p>
+                <p>&copy; <?= date('Y') ?> <?= e(t('Association pour le Développement et la Consolidation de la Paix')) ?> (A.D.C.P). <?= e(t('Tous droits réservés.')) ?></p>
                 <p class="legal-links"> 
-                    <a href="<?= e(url('/partenariat')) ?>">Devenir partenaire</a>
+                    <a href="<?= e(url('/partenariat')) ?>"><?= e(t('Devenir partenaire')) ?></a>
                 </p>
             </div>
             <div class="footer-badges">

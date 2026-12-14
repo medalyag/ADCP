@@ -16,6 +16,20 @@
 | Vie privée | IP jamais stockées en clair ; statistiques sans cookie, sans IP |
 | Traçabilité | Journal `audit_log` (connexions, changements de comptes, 2FA) |
 
+## Droits de la base de données (moindre privilège)
+Sur InfinityFree, créez si possible un utilisateur MySQL dédié au site avec **seulement** SELECT, INSERT, UPDATE, DELETE sur sa base (pas DROP, ALTER, FILE, GRANT). Les migrations (`tools/migrate.php`, phpMyAdmin) se lancent avec un compte plus puissant, en local ou ponctuellement. Si l'hébergeur n'offre qu'un seul compte, gardez un mot de passe unique et long, jamais réutilisé.
+
+## Changer `app_key` ou les mots de passe sans rien casser
+1. `app_key` chiffre les clés 2FA. La changer rend ces clés illisibles : avant, **chaque administrateur** désactive sa 2FA (*Mon compte*), puis changez `app_key` (au moins 32 caractères aléatoires), puis chacun réactive la 2FA.
+2. Mot de passe de la base : changez‑le chez l'hébergeur, puis mettez `config/config.php` à jour immédiatement.
+3. En cas de fuite suspectée : changez les mots de passe des comptes, consultez *Activité*, faites une *Sauvegarde*, et réinitialisez `app_key` comme ci‑dessus.
+
+## Documents, exports et sauvegardes
+- Documents publics : PDF/Word/Excel validés sur leur contenu, stockés hors dossier public (`storage/documents/`), téléchargés en pièce jointe (jamais exécutés). N'y publiez rien de confidentiel.
+- Exports CSV : les cellules commençant par `= + - @` sont neutralisées (injection de formules).
+- Texte mis en forme (`**gras**`, liens) : tout est échappé avant mise en forme, seuls les liens http(s) sont acceptés.
+- La sauvegarde SQL contient les comptes et les messages : à conserver sur un appareil protégé.
+
 ## Limites honnêtes
 - L'adresse secrète est un **complément**, pas une protection à elle seule : le mot de passe et la 2FA restent l'essentiel.
 - Sans 2FA, un mot de passe volé donne accès à l'admin : activez‑la pour **tous** les comptes.

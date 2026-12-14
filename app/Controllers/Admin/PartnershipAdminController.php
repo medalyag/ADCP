@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 
 use App\Core\Audit;
 use App\Core\Controller;
+use App\Core\Csv;
 use App\Core\Request;
 use App\Core\Session;
 use App\Core\Validator;
@@ -21,6 +22,15 @@ final class PartnershipAdminController extends Controller
         $this->view('admin/partnerships/index', [
             'pageTitle' => 'Offres de partenariat', 'rows' => Partnership::all($status), 'status' => $status,
         ], 'layouts/admin');
+    }
+
+    public function export(Request $r): void
+    {
+        Audit::log('export', 'partenariats');
+        Csv::send('partenariats-adcp-' . date('Y-m-d') . '.csv',
+            ['Date', 'Organisation', 'Contact', 'Email', 'Téléphone', 'Site web', 'Type', 'Statut', 'Proposition', 'Note interne'],
+            array_map(static fn($o) => [$o['created_at'], $o['organization'], $o['contact_name'], $o['email'], $o['phone'], $o['website'], $o['type'],
+                Taxonomy::PARTNER_STATUS[$o['status']] ?? $o['status'], $o['proposal'], $o['admin_note']], Partnership::all()));
     }
 
     public function show(Request $r, string $id): void

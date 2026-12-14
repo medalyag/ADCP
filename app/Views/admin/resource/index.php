@@ -17,7 +17,13 @@
         <?php foreach ($c['columns'] as $field => $def): ?>
         <td><?php
             if ($field === 'is_published') {
-                echo $row[$field] ? '<span class="tag ok">Oui</span>' : '<span class="tag">Brouillon</span>';
+                if (!$row[$field]) {
+                    echo '<span class="tag">Brouillon</span>';
+                } elseif (!empty($row['published_at']) && strtotime((string) $row['published_at']) > time()) {
+                    echo '<span class="tag warn">Programmé</span>';
+                } else {
+                    echo '<span class="tag ok">Oui</span>';
+                }
             } elseif (is_array($def) && $def[1] === 'datetime') {
                 echo e(fr_date($row[$field], true));
             } elseif (is_array($def)) {

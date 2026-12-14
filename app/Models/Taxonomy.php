@@ -56,6 +56,8 @@ final class Taxonomy
         'autre'          => 'Autre',
     ];
 
+    public const MESSAGE_STATUS = ['new' => 'À traiter', 'in_progress' => 'En cours', 'done' => 'Traité'];
+
     public const PARTNER_STATUS = [
         'new'       => 'Nouvelle',
         'reviewing' => 'En étude',

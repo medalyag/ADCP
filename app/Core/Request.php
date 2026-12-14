@@ -34,6 +34,10 @@ final class Request
         $path = str_replace("\0", '', $path);
         $path = '/' . trim(preg_replace('#/+#', '/', $path) ?? '/', '/');
 
+        $path = Lang::detect($path);
+        if (Lang::isEn() && (str_starts_with($path, '/admin') || AdminPath::toInternal($path) !== $path)) {
+            return '/__introuvable__'; // l'administration n'existe pas sous /en
+        }
         return AdminPath::toInternal($path);
     }
 

@@ -10,13 +10,13 @@ final class EventAdminController extends ResourceController
     protected function config(): array
     {
         return [
-            'key' => 'evenements', 'title' => 'Événements', 'extra_actions' => ['galerie' => 'Galerie'],
+            'key' => 'evenements', 'title' => 'Événements', 'extra_actions' => ['apercu' => 'Aperçu', 'galerie' => 'Galerie'],
             'singular' => 'événement', 'model' => Event::class,
             'columns' => ['title' => 'Titre', 'location' => 'Lieu', 'starts_at' => ['Début', 'datetime'], 'is_published' => 'Publié'],
             'fields' => [
                 'title' => ['label' => 'Titre', 'type' => 'text', 'rules' => 'required|min:3|max:200'],
                 'summary' => ['label' => 'Résumé', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|min:10|max:400'],
-                'description' => ['label' => 'Description détaillée', 'type' => 'textarea', 'rows' => 8, 'rules' => 'max:20000', 'help' => 'Séparez les paragraphes par une ligne vide.'],
+                'description' => ['label' => 'Description détaillée', 'type' => 'textarea', 'rows' => 8, 'rules' => 'max:20000', 'help' => 'Séparez les paragraphes par une ligne vide. Mise en forme : **gras**, *italique*, ## Titre, liste avec « - », lien [texte](https://…). Le HTML n’est pas interprété.'],
                 'location' => ['label' => 'Lieu', 'type' => 'text', 'rules' => 'max:150'],
                 'starts_at' => ['label' => 'Début', 'type' => 'datetime', 'rules' => 'required|datetime'],
                 'ends_at' => ['label' => 'Fin (facultatif)', 'type' => 'datetime', 'rules' => 'datetime'],

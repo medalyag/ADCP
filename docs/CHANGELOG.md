@@ -1,6 +1,12 @@
 # Journal des changements
 
 ## Version actuelle
+- Sécurité : sauvegarde SQL téléchargeable, 2FA obligatoire pour les administrateurs, journal d'activité, photos de bandeau hébergées localement (CSP plus stricte).
+- Fonctionnalités : bibliothèque de documents, indicateurs de suivi‑évaluation par projet, galeries photo, équipe gérée depuis l'admin, page « Soutenir » (Orange/Moov Money, banque), bouton WhatsApp, compteurs de l'accueil modifiables, interface en anglais (`/en`).
+- Confort admin : aperçu avant publication, publication programmée (actualités), export CSV, suivi des messages (statut + note), texte mis en forme sécurisé.
+- Qualité : balises Open Graph / hreflang, miniatures d'images, `tests/features-local.sh` et `tests/comfort-local.sh`.
+
+## Version précédente
 - Retour à l'identité visuelle de l'ancien site : palette bleu #2A6B84 / corail / turquoise, Poppins + Inter, photos de bandeau d'origine, centralisées dans `theme.css`.
 - Admin aux couleurs du site (menu bleu, accents corail et turquoise, logo ADCP).
 - Admin caché : adresse secrète configurable (`admin_path`) ; `/admin` répond 404.

@@ -254,7 +254,7 @@
                     </div>
                     <h3>Rapports d'Activités</h3>
                     <p>Transmission annuelle du rapport d'activités à la Direction Générale de l'Administration du Territoire.</p>
-                    <a href="reports/activites-2025.pdf" class="btn-download" target="_blank">
+                    <a href="reports/activites-2025.pdf" class="btn-download" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-download"></i> Format standard
                     </a>
                 </div>

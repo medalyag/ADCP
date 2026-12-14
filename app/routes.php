@@ -26,6 +26,7 @@ use App\Controllers\Admin\DocumentAdminController;
 use App\Controllers\Admin\GalleryAdminController;
 use App\Controllers\Admin\IndicatorAdminController;
 use App\Controllers\Admin\SettingsController;
+use App\Controllers\Admin\PreviewController;
 use App\Controllers\Admin\TeamAdminController;
 
 /** @var App\Core\Router $router */
@@ -96,6 +97,7 @@ $router->get('/admin/projets/{id}/indicateurs', [IndicatorAdminController::class
 $router->post('/admin/projets/{id}/indicateurs', [IndicatorAdminController::class, 'store'], ['auth']);
 $router->post('/admin/projets/{id}/indicateurs/{iid}', [IndicatorAdminController::class, 'update'], ['auth']);
 $router->post('/admin/projets/{id}/indicateurs/{iid}/supprimer', [IndicatorAdminController::class, 'destroy'], ['auth']);
+$router->get('/admin/{type}/{id}/apercu', [PreviewController::class, 'show'], ['auth']);
 $router->get('/admin/{type}/{id}/galerie', [GalleryAdminController::class, 'index'], ['auth']);
 $router->post('/admin/{type}/{id}/galerie', [GalleryAdminController::class, 'store'], ['auth']);
 $router->post('/admin/{type}/{id}/galerie/{imageId}/supprimer', [GalleryAdminController::class, 'destroy'], ['auth']);
@@ -105,11 +107,14 @@ $router->post('/admin/parametres', [SettingsController::class, 'update'], ['role
 
 // Messages et offres de partenariat
 $router->get('/admin/messages', [MessageAdminController::class, 'index'], ['auth']);
+$router->post('/admin/messages/export', [MessageAdminController::class, 'export'], ['auth']);
 $router->get('/admin/messages/{id}', [MessageAdminController::class, 'show'], ['auth']);
+$router->post('/admin/messages/{id}/suivi', [MessageAdminController::class, 'followUp'], ['auth']);
 $router->post('/admin/messages/{id}/lu', [MessageAdminController::class, 'toggle'], ['auth']);
 $router->post('/admin/messages/{id}/supprimer', [MessageAdminController::class, 'destroy'], ['auth']);
 
 $router->get('/admin/partenariats', [PartnershipAdminController::class, 'index'], ['auth']);
+$router->post('/admin/partenariats/export', [PartnershipAdminController::class, 'export'], ['auth']);
 $router->get('/admin/partenariats/{id}', [PartnershipAdminController::class, 'show'], ['auth']);
 $router->post('/admin/partenariats/{id}', [PartnershipAdminController::class, 'update'], ['auth']);
 $router->post('/admin/partenariats/{id}/supprimer', [PartnershipAdminController::class, 'destroy'], ['auth']);

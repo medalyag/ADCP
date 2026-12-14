@@ -12,9 +12,16 @@ function e(mixed $value): string
 }
 
 /** URL interne (prend en compte un eventuel sous-dossier). */
+/** Traduit un texte d'interface (voir app/lang/en.php). */
+function t(string $fr): string
+{
+    return App\Core\Lang::t($fr);
+}
+
 function url(string $path = ''): string
 {
-    $path = App\Core\AdminPath::toPublic('/' . ltrim($path, '/'));
+    $path = App\Core\Lang::prefix('/' . ltrim($path, '/'));
+    $path = App\Core\AdminPath::toPublic($path);
     return rtrim((string) Config::get('base_path', ''), '/') . '/' . ltrim($path, '/');
 }
 
@@ -22,6 +29,13 @@ function url(string $path = ''): string
 function asset(string $path): string
 {
     return url('assets/' . ltrim($path, '/'));
+}
+
+/** URL absolue d'une image pour les apercus (Open Graph) ; null si le site_url n'est pas configure. */
+function og_image(?string $file): ?string
+{
+    $site = rtrim((string) Config::get('site_url', ''), '/');
+    return ($site !== '' && $file) ? $site . upload_url($file) : null;
 }
 
 /** URL d'une image televersee. Valide le nom pour eviter toute surprise. */
@@ -90,6 +104,35 @@ function text_to_html(string $text): string
     $html = '';
     foreach ($paragraphs as $p) {
         $html .= '<p>' . nl2br(e($p), false) . '</p>';
+    }
+    return $html;
+}
+
+/**
+ * Texte redige par l'EQUIPE -> HTML sur, avec mise en forme simple :
+ * **gras**, *italique*, "## Titre", listes "- element", liens [texte](https://...).
+ * Tout est echappe AVANT la mise en forme : aucun HTML saisi n'est interprete,
+ * et seuls les liens http(s) sont acceptes. NE PAS utiliser pour du texte venant des visiteurs.
+ */
+function rich_text(string $text): string
+{
+    $inline = static function (string $s): string {
+        $s = e($s);
+        $s = preg_replace('/\[([^\]\n]{1,100})\]\((https?:\/\/[^\s()<>]{1,300})\)/u', '<a href="$2" target="_blank" rel="noopener noreferrer nofollow">$1</a>', $s) ?? $s;
+        $s = preg_replace('/\*\*([^*\n]{1,200})\*\*/u', '<strong>$1</strong>', $s) ?? $s;
+        $s = preg_replace('/(?<![*\w])\*([^*\n]{1,200})\*(?![*\w])/u', '<em>$1</em>', $s) ?? $s;
+        return $s;
+    };
+    $html = '';
+    foreach (preg_split('/\R{2,}/', trim($text)) ?: [] as $block) {
+        $lines = preg_split('/\R/', $block) ?: [];
+        if (count($lines) === count(array_filter($lines, static fn($l) => str_starts_with(ltrim($l), '- ')))) {
+            $html .= '<ul>' . implode('', array_map(static fn($l) => '<li>' . $inline(substr(ltrim($l), 2)) . '</li>', $lines)) . '</ul>';
+        } elseif (str_starts_with($block, '## ') && count($lines) === 1) {
+            $html .= '<h3>' . $inline(substr($block, 3)) . '</h3>';
+        } else {
+            $html .= '<p>' . implode('<br>', array_map($inline, $lines)) . '</p>';
+        }
     }
     return $html;
 }

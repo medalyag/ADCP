@@ -20,7 +20,7 @@ $d = Taxonomy::DOMAINS[$project['domain']] ?? null;
             <img class="detail-image" src="<?= e(upload_url($project['image'])) ?>" alt="<?= e($project['title']) ?>">
         <?php endif; ?>
         <p class="detail-lead"><?= e($project['summary']) ?></p>
-        <?php if ($project['description']): ?><div class="detail-body"><?= text_to_html($project['description']) ?></div><?php endif; ?>
+        <?php if ($project['description']): ?><div class="detail-body"><?= rich_text($project['description']) ?></div><?php endif; ?>
         <?php $indicators = \App\Models\Indicator::forProject((int) $project['id']); if ($indicators): ?>
         <h2>Résultats suivis</h2>
         <div class="indicators">
