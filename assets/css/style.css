@@ -47,14 +47,15 @@ ul{padding-left:1.2rem}
   .nav-link.active{box-shadow:none;padding-left:.85rem;background:var(--indigo-50)}
   .nav-link.active::after{content:"";position:absolute;left:.85rem;right:.85rem;bottom:2px;height:3px;background:var(--gold);border-radius:2px}
 }
-@media (min-width:1240px){.logo-highlight{display:block}}
+@media (min-width:1480px){.logo-highlight{display:block}}
+.nav-link{white-space:nowrap}
 
 /* --------------------------------------------------------------- Boutons */
 .btn,.btn-submit{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.72rem 1.35rem;border-radius:var(--radius-sm);border:2px solid transparent;font:600 1rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
 .btn:active,.btn-submit:active{transform:translateY(1px)}
 .btn-lg{padding:.9rem 1.7rem;font-size:1.05rem}
-.btn-primary,.btn-submit{background:var(--gold);color:var(--indigo-950)}
-.btn-primary:hover,.btn-submit:hover{background:#E8B034;color:var(--indigo-950)}
+.btn-primary,.btn-submit{background:var(--secondary-color);color:#fff}
+.btn-primary:hover,.btn-submit:hover{background:var(--secondary-dark);color:#fff}
 .btn-secondary{background:var(--indigo-800);color:#fff}
 .btn-secondary:hover{background:var(--indigo-700);color:#fff}
 .btn-outline{background:transparent;color:var(--indigo-800);border-color:var(--indigo-800)}
@@ -126,3 +127,24 @@ ul{padding-left:1.2rem}
 
 /* Logo du pied de page */
 img.footer-logo{display:inline-block;vertical-align:middle;width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 .7rem 0 0}
+
+/* Navigation épurée : 6 liens, un bouton d'action, un sélecteur de langue */
+.nav-cta{display:block;margin:.75rem 0 .25rem}
+.nav-cta .btn{width:100%;padding:.6rem 1.1rem}
+.lang-switch{display:flex;align-items:center;gap:.25rem;padding:.6rem 0;font-size:.9rem}
+.lang-switch a{padding:.25rem .55rem;border-radius:var(--radius-sm);font-weight:700;text-decoration:none;color:var(--gray-dark);border:1px solid transparent}
+.lang-switch a[aria-current="true"]{color:var(--indigo-900);background:var(--indigo-50);border-color:var(--indigo-200)}
+.lang-switch a:hover{color:var(--indigo-900)}
+@media (min-width:980px){
+  .nav-menu{align-items:center;gap:.1rem}
+  .nav-cta{margin:0 0 0 .5rem}
+  .nav-cta .btn{width:auto}
+  .lang-switch{padding:0 0 0 .5rem}
+}
+
+/* Bouton de menu en CSS pur (fonctionne même si les icônes ne se chargent pas) */
+.burger,.burger::before,.burger::after{display:block;width:22px;height:2px;background:var(--indigo-900);border-radius:2px;content:"";position:relative;transition:transform .2s}
+.burger::before{position:absolute;top:-7px}.burger::after{position:absolute;top:7px}
+.menu-toggle[aria-expanded="true"] .burger{background:transparent}
+.menu-toggle[aria-expanded="true"] .burger::before{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .burger::after{transform:translateY(-7px) rotate(-45deg)}

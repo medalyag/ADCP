@@ -23,6 +23,10 @@ final class PageController extends Controller
 
     public function about(Request $r): void
     {
-        $this->view('pages/about', ['pageTitle' => 'Qui sommes-nous ?']);
+        $grouped = [];
+        foreach (\App\Models\Document::published() as $d) {
+            $grouped[$d['category']][] = $d;
+        }
+        $this->view('pages/about', ['pageTitle' => 'Qui sommes-nous ?', 'docGroups' => $grouped]);
     }
 }

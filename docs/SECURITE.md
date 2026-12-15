@@ -27,7 +27,8 @@ Sur InfinityFree, créez si possible un utilisateur MySQL dédié au site avec *
 ## Documents, exports et sauvegardes
 - Documents publics : PDF/Word/Excel validés sur leur contenu, stockés hors dossier public (`storage/documents/`), téléchargés en pièce jointe (jamais exécutés). N'y publiez rien de confidentiel.
 - Exports CSV : les cellules commençant par `= + - @` sont neutralisées (injection de formules).
-- Texte mis en forme (`**gras**`, liens) : tout est échappé avant mise en forme, seuls les liens http(s) sont acceptés.
+- Éditeur riche : le HTML envoyé est RECONSTRUIT par une liste blanche (`app/Core/HtmlSanitizer.php`) à l'enregistrement et à l'affichage : pas de script, iframe, formulaire, style en ligne, `on*=`, `javascript:` ni `data:` ; images limitées aux fichiers envoyés sur le site ; liens externes en `noopener nofollow`.
+- Images de l'éditeur : mêmes contrôles que tout téléversement (type réel, ré‑encodage, nom aléatoire).
 - La sauvegarde SQL contient les comptes et les messages : à conserver sur un appareil protégé.
 
 ## Limites honnêtes

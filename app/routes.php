@@ -27,6 +27,7 @@ use App\Controllers\Admin\GalleryAdminController;
 use App\Controllers\Admin\IndicatorAdminController;
 use App\Controllers\Admin\SettingsController;
 use App\Controllers\Admin\PreviewController;
+use App\Controllers\Admin\EditorController;
 use App\Controllers\Admin\TeamAdminController;
 
 /** @var App\Core\Router $router */
@@ -97,6 +98,9 @@ $router->get('/admin/projets/{id}/indicateurs', [IndicatorAdminController::class
 $router->post('/admin/projets/{id}/indicateurs', [IndicatorAdminController::class, 'store'], ['auth']);
 $router->post('/admin/projets/{id}/indicateurs/{iid}', [IndicatorAdminController::class, 'update'], ['auth']);
 $router->post('/admin/projets/{id}/indicateurs/{iid}/supprimer', [IndicatorAdminController::class, 'destroy'], ['auth']);
+$router->post('/admin/editeur/image', [EditorController::class, 'image'], ['auth']);
+$router->post('/admin/apercu/{type}', [PreviewController::class, 'draft'], ['auth']);
+$router->post('/admin/apercu/{type}/{id}', [PreviewController::class, 'draft'], ['auth']);
 $router->get('/admin/{type}/{id}/apercu', [PreviewController::class, 'show'], ['auth']);
 $router->get('/admin/{type}/{id}/galerie', [GalleryAdminController::class, 'index'], ['auth']);
 $router->post('/admin/{type}/{id}/galerie', [GalleryAdminController::class, 'store'], ['auth']);

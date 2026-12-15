@@ -6,7 +6,8 @@
 :root{
   /* Couleurs de marque (ancien site) */
   --primary-color:#2A6B84; --primary-light:#3A8BB0; --primary-dark:#1A4B64;
-  --secondary-color:#FF6B6B; --accent-color:#4ECDC4; --success-color:#4CAF50;
+  --secondary-color:#1F7A5A; --secondary-dark:#175C44; --secondary-soft:#E4F3EC; --accent-color:#4ECDC4; --success-color:#2E8B57;
+  /* Direction artistique : bleu du fleuve (structure) + vert émeraude (actions). Aucune couleur chaude. */
 
   /* Neutres */
   --dark-color:#2D3436; --gray-dark:#636E72; --gray-medium:#B2BEC3; --gray-light:#DFE6E9;
@@ -15,7 +16,8 @@
   /* Alias utilisés par les feuilles de style du site (ne pas supprimer) */
   --indigo-950:#102F3F; --indigo-900:var(--primary-dark); --indigo-800:var(--primary-color); --indigo-700:var(--primary-color);
   --indigo-200:#C4DBE4; --indigo-100:#E1EEF3; --indigo-50:#F1F7F9;
-  --gold:var(--secondary-color); --gold-dark:var(--primary-color); --gold-light:#E3F0F4;
+  --gold:var(--secondary-color); --gold-dark:var(--secondary-dark); --gold-light:var(--secondary-soft);
+  --focus-ring:rgba(31,122,90,.35);
   --green:#2E8B57; --green-light:#E6F4EC; --red:#C62828; --red-light:#FDECEA;
   --ink:var(--dark-color); --muted:var(--gray-dark); --line:var(--gray-light); --bg:var(--light-color);
 

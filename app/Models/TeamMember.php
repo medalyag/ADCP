@@ -8,7 +8,7 @@ use App\Core\Database;
 final class TeamMember extends Model
 {
     protected static string $table = 'team_members';
-    protected static array $fillable = ['name', 'role', 'description', 'contact', 'image', 'sort_order', 'is_published', 'created_by'];
+    protected static array $fillable = ['name', 'role', 'description', 'contact', 'image', 'sort_order', 'is_published', 'created_by', 'role_en', 'description_en'];
 
     public static function published(): array
     {

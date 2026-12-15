@@ -13,11 +13,9 @@ final class DocumentController extends Controller
 {
     public function index(Request $r): void
     {
-        $grouped = [];
-        foreach (Document::published() as $d) {
-            $grouped[$d['category']][] = $d;
-        }
-        $this->view('pages/documents', ['pageTitle' => 'Documents', 'grouped' => $grouped, 'categories' => Document::CATEGORIES]);
+        // Les documents sont desormais dans « Qui sommes-nous ? » (ancienne adresse conservee)
+        header('Location: ' . url('/a-propos') . '#documents', true, 301);
+        exit;
     }
 
     public function download(Request $r, string $id): void

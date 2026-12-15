@@ -9,6 +9,7 @@
         $val = \App\Core\Session::peekOld($name, $values[$name] ?? '');
         $err = $errors[$name] ?? null;
         $type = $f['type']; ?>
+    <?php if (!empty($f['section'])): ?><h2 class="form-section"><?= e($f['section']) ?></h2><?php endif; ?>
     <div class="field <?= $err ? 'has-err' : '' ?>">
         <?php if ($type === 'checkbox'): ?>
             <label class="check"><input type="checkbox" name="<?= e($name) ?>" value="1" <?= (string) $val === '1' ? 'checked' : '' ?>> <?= e($f['label']) ?></label>
@@ -22,6 +23,8 @@
                     <option value="<?= e($k) ?>" <?= (string) $val === (string) $k ? 'selected' : '' ?>><?= e($label) ?></option>
                     <?php endforeach; ?>
                 </select>
+            <?php elseif ($type === 'richtext'): ?>
+                <textarea id="f_<?= e($name) ?>" name="<?= e($name) ?>" rows="12" data-richtext data-upload="<?= e(url('/admin/editeur/image')) ?>"><?= e(editor_html((string) \App\Core\Session::peekOld($name, $values[$name] ?? ''))) ?></textarea>
             <?php elseif ($type === 'datetime'): ?>
                 <input type="datetime-local" id="f_<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($val) ?>">
             <?php elseif ($type === 'number'): ?>
@@ -42,5 +45,11 @@
     <?php endforeach; ?>
     <div class="form-actions">
         <button type="submit" class="btn"><i class="fas fa-floppy-disk"></i> Enregistrer</button>
+        <?php if (in_array($c['key'], ['projets', 'evenements', 'actualites'], true)): ?>
+        <label class="preview-lang">Aperçu en
+            <select name="preview_lang"><option value="fr">Français</option><option value="en">English</option></select>
+        </label>
+        <button type="submit" class="btn btn-outline" formaction="<?= e(url('/admin/apercu/' . $c['key'] . ($row ? '/' . (int) $row['id'] : ''))) ?>" formtarget="_blank"><i class="fas fa-eye"></i> Aperçu avant publication</button>
+        <?php endif; ?>
     </div>
 </form>

@@ -9,6 +9,7 @@ final class Project extends Model
 {
     protected static string $table = 'projects';
     protected static array $fillable = [
+        'title_en', 'summary_en', 'description_en', 'location_en', 'period_label_en', 'extra_label_en',
         'slug', 'title', 'summary', 'description', 'domain', 'location', 'period_label',
         'extra_label', 'status', 'image', 'is_published', 'created_by',
     ];

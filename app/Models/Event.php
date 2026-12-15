@@ -9,6 +9,7 @@ final class Event extends Model
 {
     protected static string $table = 'events';
     protected static array $fillable = [
+        'title_en', 'summary_en', 'description_en', 'location_en',
         'slug', 'title', 'summary', 'description', 'location', 'starts_at', 'ends_at',
         'image', 'is_published', 'created_by',
     ];

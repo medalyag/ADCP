@@ -6,6 +6,7 @@ namespace App\Controllers\Admin;
 use App\Core\Audit;
 use App\Core\Auth;
 use App\Core\Controller;
+use App\Core\HtmlSanitizer;
 use App\Core\Request;
 use App\Core\Session;
 use App\Core\UploadException;
@@ -123,6 +124,12 @@ abstract class ResourceController extends Controller
             $labels[$name] = $f['label'];
         }
         [$data, $errors] = Validator::check($r->allPost(), $rules, $labels);
+        foreach ($c['fields'] as $name => $f) {
+            if (($f['type'] ?? '') === 'richtext') {
+                $raw = $r->post($name);
+                $data[$name] = is_string($raw) ? (HtmlSanitizer::clean($raw) ?: null) : null; // jamais de HTML brut en base
+            }
+        }
         $errors += $this->extraValidate($data, $errors);
 
         $newImage = null;

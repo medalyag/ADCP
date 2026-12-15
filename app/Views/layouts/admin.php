@@ -64,5 +64,6 @@ if (Auth::hasRole('admin')) {
     <?= $content ?>
 </main>
 <script src="<?= e(asset('js/admin.js')) ?>"></script>
+<script src="<?= e(asset('js/editor.js')) ?>" defer></script>
 </body>
 </html>

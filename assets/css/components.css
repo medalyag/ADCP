@@ -54,7 +54,7 @@
 .required{color:var(--red)}
 .form-control{display:block;width:100%;padding:.72rem .85rem;font:inherit;color:var(--ink);background:var(--white);border:1.5px solid #B9C1D2;border-radius:var(--radius-sm);transition:border-color .15s,box-shadow .15s}
 .form-control:hover{border-color:var(--indigo-700)}
-.form-control:focus{outline:none;border-color:var(--indigo-700);box-shadow:0 0 0 3px rgba(217,160,33,.4)}
+.form-control:focus{outline:none;border-color:var(--indigo-700);box-shadow:0 0 0 3px var(--focus-ring)}
 .form-control.error{border-color:var(--red);background:#FFF8F7}
 textarea.form-control{min-height:150px;resize:vertical}
 .error-message{color:var(--red);font-size:.9rem;margin-top:.3rem;min-height:0}
@@ -86,7 +86,34 @@ textarea.form-control{min-height:150px;resize:vertical}
 .whatsapp-float { position: fixed; right: 1rem; bottom: 1rem; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 50; }
 .whatsapp-float:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
 
-.preview-banner { background: #fff3cd; color: #5c4400; padding: .6rem 1rem; text-align: center; font-weight: 600; position: sticky; top: 0; z-index: 60; }
-.lang-switch { align-self: center; font-weight: 600; padding: 0 .5rem; }
-.lang-switch a[aria-current="true"] { text-decoration: underline; }
+.preview-banner { background: #EAF3F7; color: #1A4B64; padding: .6rem 1rem; text-align: center; font-weight: 600; position: sticky; top: 0; z-index: 60; }
 .lang-note { background: #eef6f9; padding: .5rem 1rem; text-align: center; margin: 0; }
+
+/* ---- Texte riche : rendu public (et aperçu de l'éditeur) ---- */
+.detail-body{font-size:1.06rem;line-height:1.8;max-width:72ch}
+.detail-body h2{font-size:1.55rem;margin:2rem 0 .75rem}
+.detail-body h3{font-size:1.25rem;margin:1.6rem 0 .6rem}
+.detail-body h4{font-size:1.08rem;margin:1.3rem 0 .5rem}
+.detail-body ul,.detail-body ol{padding-left:1.4rem;margin:0 0 1.1rem}
+.detail-body li{margin:.25rem 0}
+.detail-body blockquote{margin:1.5rem 0;padding:.8rem 1.25rem;border-left:4px solid var(--secondary-color);background:var(--secondary-soft);color:var(--indigo-900);font-style:italic;border-radius:0 var(--radius-md) var(--radius-md) 0}
+.detail-body .callout{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--indigo-50);border:1px solid var(--indigo-200);border-left:5px solid var(--primary-color);border-radius:var(--radius-md)}
+.detail-body .callout>:last-child{margin-bottom:0}
+.detail-body img{max-width:100%;height:auto;border-radius:var(--radius-md);margin:1.2rem auto;display:block}
+.detail-body figure{margin:1.4rem 0}
+.detail-body figcaption{font-size:.9rem;color:var(--gray-dark);text-align:center}
+.detail-body hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.detail-body a{color:var(--primary-color);font-weight:600}
+.detail-body .align-center{text-align:center}.detail-body .align-right{text-align:right}.detail-body .align-justify{text-align:justify}
+.detail-lead{font-size:1.2rem;color:var(--indigo-900);max-width:72ch}
+.detail-image{border-radius:var(--radius-lg);margin:0 0 1.5rem;max-height:460px;width:100%;object-fit:cover}
+
+/* ---- Documents institutionnels (Qui sommes-nous ?) ---- */
+.institutional-docs{padding:var(--space-3xl) 0;scroll-margin-top:80px}
+.docs-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.docs-group{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.25rem}
+.docs-group h3{font-size:1.1rem;color:var(--primary-dark);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:2px solid var(--secondary-soft)}
+.docs-group .doc-list li{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.8rem 0}
+.docs-group .doc-list li:last-child{border-bottom:0}
+.docs-group .doc-list .btn{padding:.45rem .9rem;font-size:.9rem}
+@media (max-width:480px){.docs-group .doc-list .btn{width:100%}}

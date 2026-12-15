@@ -15,13 +15,14 @@ login(){ T=$(tok $1 $A/login); curl -s -o /dev/null -b $1 -c $1 --form-string _c
 login $J admin@adcp.org; login $JE edith@adcp.org
 cd "$(mktemp -d)"; cp "$OLDPWD/tests/fixtures/"* . 2>/dev/null
 echo "== Pages"
-for p in /documents /soutenir /a-propos / /actions /evenements; do exp 200 "public $p" $BASE$p; done
+for p in /soutenir /a-propos / /actions /evenements; do exp 200 "public $p" $BASE$p; done
 for p in documents/nouveau documents equipe equipe/nouveau parametres projets/1/indicateurs projets/1/galerie evenements/1/galerie; do exp 200 "admin $p" -b $J $A/$p; done
 exp 403 "editeur: parametres" -b $JE $A/parametres
 exp 404 "galerie type invalide" -b $J $A/utilisateurs/1/galerie
 exp 404 "galerie projet inexistant" -b $J $A/projets/99999/galerie
 exp 303 "sans session: documents" $A/documents
 exp 303 "sans session: galerie" $A/projets/1/galerie
+exp 301 "ancienne adresse /documents redirigee" $BASE/documents
 echo "== Parametres"
 T=$(tok $J $A/parametres)
 exp 419 "parametres sans CSRF" -b $J -X POST --form-string stat_regions=3 $A/parametres
@@ -46,7 +47,7 @@ T=$(tok $J $A/documents/nouveau)
 for f in "evil.pdf application/pdf" "evil.php application/x-php" "x.exe application/pdf" "xss.html application/pdf"; do set -- $f; r=$(up bad $1 $2); curl -s -b $J -c $J $A/documents/nouveau >/dev/null; [ "$(mysql adcp_test -N -e "select count(*) from documents")" = 1 ] && ok "refuse: $1" || ko "ACCEPTE: $1"; T=$(tok $J $A/documents/nouveau); done
 ls $ROOT/storage/documents | grep -v gitkeep | grep -vE '^[a-f0-9]{32}\.pdf$' && ko "nom inattendu" || ok "noms de fichiers aleatoires"
 DID=$(mysql adcp_test -N -e "select id from documents limit 1")
-curl -s $BASE/documents | grep -q "Rapport &lt;i&gt;2025" && ok "liste publique echappee" || ko "liste publique"
+curl -s $BASE/a-propos | grep -q "Rapport &lt;i&gt;2025" && ok "liste publique echappee" || ko "liste publique"
 H=$(curl -s -D - -o /tmp/dl.pdf $BASE/documents/$DID/telecharger)
 echo "$H" | grep -qi "content-disposition: attachment" && echo "$H" | grep -qi "content-type: application/pdf" && echo "$H" | grep -qi nosniff && ok "telechargement force + nosniff" || ko "en-tetes telechargement"
 cmp -s /tmp/dl.pdf ok.pdf && ok "contenu identique" || ko "contenu different"

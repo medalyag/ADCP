@@ -9,6 +9,7 @@ final class Article extends Model
 {
     protected static string $table = 'articles';
     protected static array $fillable = [
+        'title_en', 'excerpt_en', 'body_en', 'location_en',
         'slug', 'title', 'excerpt', 'body', 'category', 'author', 'location', 'read_minutes',
         'image', 'is_featured', 'is_published', 'published_at', 'created_by',
     ];

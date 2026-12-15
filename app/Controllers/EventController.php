@@ -26,6 +26,6 @@ final class EventController extends Controller
             View::renderError(404);
             return;
         }
-        $this->view('pages/event', ['pageTitle' => $event['title'], 'event' => $event, 'metaDescription' => mb_substr((string) $event['summary'], 0, 200), 'ogImage' => og_image($event['image'] ?? null)]);
+        $this->view('pages/event', ['pageTitle' => tr($event, 'title'), 'event' => $event, 'metaDescription' => mb_substr(tr($event, 'summary'), 0, 200), 'ogImage' => og_image($event['image'] ?? null)]);
     }
 }

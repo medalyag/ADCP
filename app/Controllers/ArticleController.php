@@ -36,6 +36,6 @@ final class ArticleController extends Controller
             View::renderError(404);
             return;
         }
-        $this->view('pages/article', ['pageTitle' => $article['title'], 'article' => $article, 'metaDescription' => mb_substr((string) $article['excerpt'], 0, 200), 'ogImage' => og_image($article['image'] ?? null)]);
+        $this->view('pages/article', ['pageTitle' => tr($article, 'title'), 'article' => $article, 'metaDescription' => mb_substr(tr($article, 'excerpt'), 0, 200), 'ogImage' => og_image($article['image'] ?? null)]);
     }
 }

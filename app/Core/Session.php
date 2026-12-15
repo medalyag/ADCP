@@ -83,6 +83,7 @@ final class Session
 
     public static function flash(string $key, string $message): void
     {
+        $message = Lang::t($message);
         $_SESSION['_flash'][$key] = $message;
     }
 

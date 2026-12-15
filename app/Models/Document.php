@@ -8,7 +8,7 @@ use App\Core\Database;
 final class Document extends Model
 {
     protected static string $table = 'documents';
-    protected static array $fillable = ['title', 'description', 'category', 'year', 'file', 'original_name', 'mime', 'size', 'is_published', 'created_by'];
+    protected static array $fillable = ['title', 'description', 'category', 'year', 'file', 'original_name', 'mime', 'size', 'is_published', 'created_by', 'title_en', 'description_en'];
 
     public const CATEGORIES = [
         'rapport' => 'Rapports', 'juridique' => 'Documents juridiques', 'projet' => 'Documents de projet',

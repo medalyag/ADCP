@@ -16,14 +16,39 @@ final class Lang
     private static ?array $dict = null;
 
     /** Retire le prefixe /en et memorise la langue. */
+    private static bool $forced = false;
+
     public static function detect(string $path): string
     {
+        if (self::$forced) {
+            return ($path === '/en' || str_starts_with($path, '/en/')) ? '/' . ltrim(substr($path, 3), '/') : $path;
+        }
         if ($path === '/en' || str_starts_with($path, '/en/')) {
             self::$lang = 'en';
             return '/' . ltrim(substr($path, 3), '/');
         }
         self::$lang = 'fr';
         return $path;
+    }
+
+    private static bool $fallback = false;
+
+    /** Un contenu n'a pas de version anglaise : la page affichera un avis. */
+    public static function markFallback(): void
+    {
+        self::$fallback = true;
+    }
+
+    public static function hasFallback(): bool
+    {
+        return self::$fallback;
+    }
+
+    /** Apercu admin : affiche une page dans la langue choisie, sans passer par l'URL. */
+    public static function force(string $lang): void
+    {
+        self::$forced = true;
+        self::$lang = $lang === 'en' ? 'en' : 'fr';
     }
 
     public static function isEn(): bool

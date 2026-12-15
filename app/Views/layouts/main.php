@@ -8,10 +8,10 @@ $current = current_path();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e(t($pageTitle)) ?> | ADCP ONG</title>
-    <meta name="description" content="<?= e($metaDescription ?? "ADCP - Association pour le Développement et la Consolidation de la Paix, ONG malienne basée à Sébougou (région de Ségou).") ?>">
+    <meta name="description" content="<?= e($metaDescription ?? t("ADCP - Association pour le Développement et la Consolidation de la Paix, ONG malienne basée à Sébougou (région de Ségou).")) ?>">
 <?php
     $site = rtrim((string) \App\Core\Config::get('site_url', ''), '/');
-    $ogDesc = $metaDescription ?? "ADCP - Association pour le Développement et la Consolidation de la Paix, ONG malienne basée à Sébougou (région de Ségou).";
+    $ogDesc = $metaDescription ?? t("ADCP - Association pour le Développement et la Consolidation de la Paix, ONG malienne basée à Sébougou (région de Ségou).");
     $ogImage = $ogImage ?? $site . url('photo.jpg');
     $pathNow = \App\Core\Request::currentPath();
     $isAdminish = str_starts_with($pathNow, '/__');
@@ -49,11 +49,11 @@ $current = current_path();
             <a href="<?= e(url('/')) ?>" class="logo">
                 <img src="<?= e(url('photo.jpg')) ?>" alt="" width="46" height="46">
                 <strong class="logo-short">ADCP</strong>
-                <span class="logo-highlight">Association pour le Développement et la Consolidation de la Paix</span>
+                <span class="logo-highlight"><?= e(t('Association pour le Développement et la Consolidation de la Paix')) ?></span>
             </a>
 
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-controls="navMenu">
-                <i class="fas fa-bars"></i>
+                <span class="burger" aria-hidden="true"></span>
             </button>
 
             <ul class="nav-menu" id="navMenu">
@@ -62,17 +62,17 @@ $current = current_path();
                 <li><a href="<?= e(url('/actions')) ?>" class="nav-link <?= is_active('/actions', $current) ?>"><?= e(t('Nos Actions')) ?></a></li>
                 <li><a href="<?= e(url('/actualites')) ?>" class="nav-link <?= is_active('/actualites', $current) ?>"><?= e(t('Actualités')) ?></a></li>
                 <li><a href="<?= e(url('/evenements')) ?>" class="nav-link <?= is_active('/evenements', $current) ?>"><?= e(t('Événements')) ?></a></li>
-                <li><a href="<?= e(url('/documents')) ?>" class="nav-link <?= is_active('/documents', $current) ?>"><?= e(t('Documents')) ?></a></li>
                 <li><a href="<?= e(url('/contact')) ?>" class="nav-link <?= is_active('/contact', $current) ?>"><?= e(t('Contact')) ?></a></li>
-                <li class="lang-switch"><?php $en = \App\Core\Lang::isEn(); $pn = \App\Core\Request::currentPath(); ?>
-                    <a href="<?= e(\App\Core\Lang::frUrl($pn)) ?>" lang="fr" <?= !$en ? 'aria-current="true"' : '' ?>>FR</a> |
-                    <a href="<?= e(\App\Core\Lang::enUrl($pn)) ?>" lang="en" <?= $en ? 'aria-current="true"' : '' ?>>EN</a></li>
+                <li class="nav-cta"><a class="btn btn-primary" href="<?= e(url('/soutenir')) ?>"><?= e(t('Soutenir')) ?></a></li>
+                <li class="lang-switch" aria-label="<?= e(t('Langue')) ?>"><?php $en = \App\Core\Lang::isEn(); $pn = \App\Core\Request::currentPath(); ?>
+                    <a href="<?= e(\App\Core\Lang::frUrl($pn)) ?>" lang="fr" hreflang="fr" <?= !$en ? 'aria-current="true"' : '' ?>>FR</a>
+                    <a href="<?= e(\App\Core\Lang::enUrl($pn)) ?>" lang="en" hreflang="en" <?= $en ? 'aria-current="true"' : '' ?>>EN</a></li>
             </ul>
         </div>
     </nav>
 
     <?php if (!empty($preview)): ?><div class="preview-banner" role="status">Aperçu réservé à l'équipe : ce contenu n'est peut-être pas encore publié.</div><?php endif; ?>
-    <?php if (\App\Core\Lang::isEn() && !in_array(\App\Core\Request::currentPath(), ['/', '/documents', '/soutenir'], true)): ?><p class="lang-note" lang="en"><?= e(t('Cette page est disponible en français.')) ?></p><?php endif; ?>
+    <?php if (\App\Core\Lang::isEn() && \App\Core\Lang::hasFallback()): ?><p class="lang-note" lang="en"><?= e(t('Cette page est disponible en français.')) ?></p><?php endif; ?>
     <main id="contenu">
 <?= $content ?>
     </main>

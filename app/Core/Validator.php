@@ -24,7 +24,7 @@ final class Validator
 
             if ($value === '') {
                 if (in_array('required', $rulesList, true)) {
-                    $errors[$field] = "$label est obligatoire.";
+                    $errors[$field] = self::m('%s est obligatoire.', $label);
                 }
                 $clean[$field] = in_array('bool', $rulesList, true) ? 0 : null;
                 continue;
@@ -33,16 +33,16 @@ final class Validator
             foreach ($rulesList as $rule) {
                 [$name, $arg] = array_pad(explode(':', $rule, 2), 2, null);
                 $err = match ($name) {
-                    'email' => filter_var($value, FILTER_VALIDATE_EMAIL) && mb_strlen($value) <= 190 ? null : "$label n'est pas valide.",
-                    'min' => mb_strlen($value) >= (int) $arg ? null : "$label doit contenir au moins $arg caractères.",
-                    'max' => mb_strlen($value) <= (int) $arg ? null : "$label ne doit pas dépasser $arg caractères.",
-                    'in' => in_array($value, explode(',', (string) $arg), true) ? null : "$label contient une valeur non autorisée.",
-                    'int' => preg_match('/^\d{1,9}$/', $value) ? null : "$label doit être un nombre entier.",
-                    'decimal' => preg_match('/^\d{1,10}([.,]\d{1,2})?$/', $value) ? null : "$label doit être un nombre positif (ex. 125 ou 12,5).",
-                    'date' => self::validDate($value, 'Y-m-d') ? null : "$label n'est pas une date valide.",
-                    'datetime' => self::validDate($value, 'Y-m-d\TH:i') ? null : "$label n'est pas une date valide.",
-                    'phone' => preg_match('/^\+?[0-9 ().-]{6,25}$/', $value) ? null : "$label n'est pas un numéro valide.",
-                    'url' => preg_match('#^https?://#i', $value) && filter_var($value, FILTER_VALIDATE_URL) ? null : "$label doit être une adresse web valide (http/https).",
+                    'email' => filter_var($value, FILTER_VALIDATE_EMAIL) && mb_strlen($value) <= 190 ? null : self::m("%s n'est pas valide.", $label),
+                    'min' => mb_strlen($value) >= (int) $arg ? null : self::m('%1$s doit contenir au moins %2$s caractères.', $label, $arg),
+                    'max' => mb_strlen($value) <= (int) $arg ? null : self::m('%1$s ne doit pas dépasser %2$s caractères.', $label, $arg),
+                    'in' => in_array($value, explode(',', (string) $arg), true) ? null : self::m('%s contient une valeur non autorisée.', $label),
+                    'int' => preg_match('/^\d{1,9}$/', $value) ? null : self::m('%s doit être un nombre entier.', $label),
+                    'decimal' => preg_match('/^\d{1,10}([.,]\d{1,2})?$/', $value) ? null : self::m('%s doit être un nombre positif (ex. 125 ou 12,5).', $label),
+                    'date' => self::validDate($value, 'Y-m-d') ? null : self::m("%s n'est pas une date valide.", $label),
+                    'datetime' => self::validDate($value, 'Y-m-d\TH:i') ? null : self::m("%s n'est pas une date valide.", $label),
+                    'phone' => preg_match('/^\+?[0-9 ().-]{6,25}$/', $value) ? null : self::m("%s n'est pas un numéro valide.", $label),
+                    'url' => preg_match('#^https?://#i', $value) && filter_var($value, FILTER_VALIDATE_URL) ? null : self::m('%s doit être une adresse web valide (http/https).', $label),
                     default => null,
                 };
                 if ($err !== null) {
@@ -59,6 +59,16 @@ final class Validator
             }
         }
         return [$clean, $errors];
+    }
+
+    /** Message traduit : le modele est cherche dans app/lang/en.php, le libelle aussi. */
+    private static function m(string $template, string $label, ?string $arg = null): string
+    {
+        $args = [Lang::t($label)];
+        if ($arg !== null) {
+            $args[] = $arg;
+        }
+        return vsprintf(Lang::t($template), $args);
     }
 
     private static function validDate(string $value, string $format): bool

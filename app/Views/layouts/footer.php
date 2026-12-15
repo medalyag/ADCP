@@ -4,7 +4,7 @@
             <!-- Colonne 1 : À propos -->
             <div class="footer-col">
                 <h3 class="footer-title">
-                    <img src="<?= e(url('photo.jpg')) ?>" alt="Logo ADCP" class="footer-logo">
+                    <img src="<?= e(url('photo.jpg')) ?>" alt="<?= e(t('Logo ADCP')) ?>" class="footer-logo">
                     A.D.C.P
                 </h3>
                 <p class="footer-description">
@@ -12,16 +12,16 @@
                     <?= e(t("ONG malienne signataire de l'Accord-cadre N°0.0.2.1.8.5 avec l'État du Mali.")) ?>
                 </p>
                 <div class="social-links">
-                    <a href="#" class="social-link" aria-label="Facebook">
+                    <a href="#" class="social-link" aria-label="<?= e(t('Facebook')) ?>">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="#" class="social-link" aria-label="Twitter">
+                    <a href="#" class="social-link" aria-label="<?= e(t('Twitter')) ?>">
                         <i class="fab fa-twitter"></i>
                     </a>
-                    <a href="#" class="social-link" aria-label="YouTube">
+                    <a href="#" class="social-link" aria-label="<?= e(t('YouTube')) ?>">
                         <i class="fab fa-youtube"></i>
                     </a>
-                    <a href="#" class="social-link" aria-label="Instagram">
+                    <a href="#" class="social-link" aria-label="<?= e(t('Instagram')) ?>">
                         <i class="fab fa-instagram"></i>
                     </a>
                 </div>
@@ -35,7 +35,7 @@
                     <li><a href="<?= e(url('/a-propos')) ?>"><?= e(t('À propos')) ?></a></li>
                     <li><a href="<?= e(url('/actions')) ?>"><?= e(t('Nos projets')) ?></a></li>
                     <li><a href="<?= e(url('/partenariat')) ?>"><?= e(t('Devenir partenaire')) ?></a></li>
-                    <li><a href="<?= e(url('/documents')) ?>">Documents</a></li>
+                    <li><a href="<?= e(url('/a-propos')) ?>#documents"><?= e(t('Documents')) ?></a></li>
                     <li><a href="<?= e(url('/soutenir')) ?>"><?= e(t("Soutenir l'ADCP")) ?></a></li>
                     <li><a href="<?= e(url('/contact')) ?>"><?= e(t('Contact')) ?></a></li>
                 </ul>
@@ -61,8 +61,8 @@
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
                             <strong><?= e(t('Siège social :')) ?></strong><br>
-                            Sébougou, Commune Rurale de Sébougou<br>
-                            Région de Ségou, Mali
+                            <?= e(t('Sébougou, Commune Rurale de Sébougou')) ?><br>
+                            <?= e(t('Région de Ségou, Mali')) ?>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -77,7 +77,7 @@
                         <i class="fas fa-envelope"></i>
                         <div>
                             <strong><?= e(t('Email :')) ?></strong><br>
-                            adcp@ong-adcp.org
+                            <?= e(t('adcp@ong-adcp.org')) ?>
                         </div>
                     </div>
                 </div>
@@ -94,11 +94,11 @@
             <div class="footer-badges">
                 <div class="badge">
                     <i class="fas fa-handshake"></i>
-                    <span>Accord-cadre N°0.0.2.1.8.5</span>
+                    <span><?= e(t('Accord-cadre N°0.0.2.1.8.5')) ?></span>
                 </div>
                 <div class="badge">
                     <i class="fas fa-award"></i>
-                    <span>ONG à but non lucratif</span>
+                    <span><?= e(t('ONG à but non lucratif')) ?></span>
                 </div>
             </div>
         </div>

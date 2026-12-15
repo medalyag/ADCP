@@ -12,6 +12,26 @@ function e(mixed $value): string
 }
 
 /** URL interne (prend en compte un eventuel sous-dossier). */
+/**
+ * Champ de contenu dans la langue courante. En anglais : la version _en si elle existe,
+ * sinon le francais (et la page affiche alors un avis "disponible en francais").
+ */
+function tr(array $row, string $field): string
+{
+    $fr = (string) ($row[$field] ?? '');
+    if (!App\Core\Lang::isEn()) {
+        return $fr;
+    }
+    $en = trim((string) ($row[$field . '_en'] ?? ''));
+    if ($en !== '') {
+        return $en;
+    }
+    if ($fr !== '') {
+        App\Core\Lang::markFallback();
+    }
+    return $fr;
+}
+
 /** Traduit un texte d'interface (voir app/lang/en.php). */
 function t(string $fr): string
 {
@@ -86,6 +106,10 @@ function fr_date(?string $date, bool $withTime = false): string
     if ($ts === false) {
         return '';
     }
+    if (App\Core\Lang::isEn()) {
+        $out = date('j F Y', $ts);
+        return $withTime ? $out . ' at ' . date('H:i', $ts) : $out;
+    }
     $months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
     $out = date('d', $ts) . ' ' . $months[(int) date('n', $ts) - 1] . ' ' . date('Y', $ts);
     return $withTime ? $out . ' à ' . date('H\hi', $ts) : $out;
@@ -93,6 +117,9 @@ function fr_date(?string $date, bool $withTime = false): string
 
 function fr_month_short(string $date): string
 {
+    if (App\Core\Lang::isEn()) {
+        return date('M', strtotime($date));
+    }
     $m = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
     return $m[(int) date('n', strtotime($date)) - 1];
 }
@@ -135,6 +162,29 @@ function rich_text(string $text): string
         }
     }
     return $html;
+}
+
+/**
+ * Contenu redige dans l'editeur : HTML re-nettoye a l'affichage, images ramenees a des URLs locales.
+ * Les anciens contenus (texte brut) restent affiches correctement.
+ */
+function content_html(string $stored): string
+{
+    if (!App\Core\HtmlSanitizer::isRich($stored)) {
+        return rich_text($stored);
+    }
+    $clean = App\Core\HtmlSanitizer::clean($stored);
+    return preg_replace_callback('#<img src="uploads/([a-f0-9]{32}\.(?:jpg|png|webp))"#', static fn($m) => '<img loading="lazy" src="' . e(upload_url($m[1])) . '"', $clean) ?? $clean;
+}
+
+/** HTML nettoye prepare pour l'editeur (anciens textes bruts convertis, images en URL complete). */
+function editor_html(?string $stored): string
+{
+    $stored = (string) $stored;
+    if ($stored === '') {
+        return '';
+    }
+    return content_html($stored);
 }
 
 function is_active(string $prefix, string $current): string
