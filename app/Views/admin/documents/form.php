@@ -20,11 +20,6 @@ $v = fn(string $k) => Session::peekOld($k, $values[$k] ?? ''); ?>
     <div class="field"><label for="year">Année</label>
         <input id="year" name="year" type="text" inputmode="numeric" maxlength="4" value="<?= e($v('year')) ?>">
         <?php if (isset($errors['year'])): ?><p class="field-err"><?= e($errors['year']) ?></p><?php endif; ?></div>
-    <h2 class="form-section">Version anglaise (facultative)</h2>
-    <div class="field"><label for="title_en">Title (English)</label>
-        <input id="title_en" name="title_en" type="text" maxlength="200" value="<?= e($v('title_en')) ?>"></div>
-    <div class="field"><label for="description_en">Description (English)</label>
-        <input id="description_en" name="description_en" type="text" maxlength="400" value="<?= e($v('description_en')) ?>"></div>
     <div class="field <?= isset($errors['document']) ? 'has-err' : '' ?>"><label for="document">Fichier (PDF, Word .docx ou Excel .xlsx, 8 Mo max)</label>
         <?php if ($row): ?><small class="muted">Fichier actuel : <?= e($row['original_name']) ?>. Laissez vide pour le conserver.</small><?php endif; ?>
         <input id="document" name="document" type="file" accept=".pdf,.docx,.xlsx">

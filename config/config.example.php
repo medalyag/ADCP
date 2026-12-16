@@ -20,6 +20,13 @@ return [
     // Forcer HTTPS (activez-le quand le certificat SSL est actif)
     'force_https' => true,
 
+    // 2FA obligatoire pour TOUS les comptes (admins et editeurs). Ne mettez false qu'en test local.
+    'require_2fa' => true,
+
+    // Adresses IP des proxys de confiance (ex: ['10.0.0.1']). Laissez vide si le site n'est pas derriere un proxy :
+    // l'en-tete X-Forwarded-For n'est alors jamais lu. Sur InfinityFree, laissez vide (voir docs/DEPLOIEMENT.md).
+    'trusted_proxies' => [],
+
     'db' => [
         'host'     => 'sqlXXX.infinityfree.com',
         'name'     => 'if0_XXXXXXXX_adcp',

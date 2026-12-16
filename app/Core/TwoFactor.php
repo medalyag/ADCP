@@ -27,7 +27,22 @@ final class TwoFactor
 
     public static function disable(int $userId): void
     {
-        Database::run('UPDATE users SET totp_secret = NULL, totp_enabled = 0, totp_last_step = NULL, totp_recovery = NULL WHERE id = ?', [$userId]);
+        Database::run('UPDATE users SET totp_secret = NULL, totp_enabled = 0, totp_last_step = NULL, totp_recovery = NULL, session_epoch = session_epoch + 1 WHERE id = ?', [$userId]);
+    }
+
+    /** Valide un code TOTP (usage unique) ou un code de secours pour un utilisateur deja connecte. */
+    public static function verifyCode(int $userId, string $code): bool
+    {
+        $row = Database::one('SELECT totp_secret, totp_last_step, totp_recovery FROM users WHERE id = ? AND totp_enabled = 1', [$userId]);
+        if ($row === null) {
+            return false;
+        }
+        $secret = Totp::decrypt($row['totp_secret']);
+        $step = $secret !== null ? Totp::verify($secret, $code, (int) $row['totp_last_step']) : null;
+        if ($step !== null) {
+            return Database::run('UPDATE users SET totp_last_step = ? WHERE id = ? AND (totp_last_step IS NULL OR totp_last_step < ?)', [$step, $userId, $step])->rowCount() === 1;
+        }
+        return self::consumeRecoveryCode($userId, (string) $row['totp_recovery'], $code);
     }
 
     public static function isEnabled(int $userId): bool

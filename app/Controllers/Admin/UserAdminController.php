@@ -104,6 +104,9 @@ final class UserAdminController extends Controller
             $this->redirect('/admin/utilisateurs/' . $id . '/modifier');
         }
         User::setPassword($id, Auth::hash($password));
+        if ($id === Auth::id()) {
+            Auth::refreshSessionEpoch();
+        }
         Audit::log('user_password_reset', 'user', $id);
         Session::flash('success', 'Mot de passe modifié.');
         $this->redirect('/admin/utilisateurs');
@@ -118,6 +121,9 @@ final class UserAdminController extends Controller
             return;
         }
         TwoFactor::disable($id);
+        if ($id === Auth::id()) {
+            Auth::refreshSessionEpoch();
+        }
         Audit::log('2fa_reset_by_admin', 'user', $id);
         Session::flash('success', 'Double authentification retirée pour cet utilisateur.');
         $this->redirect('/admin/utilisateurs/' . $id . '/modifier');

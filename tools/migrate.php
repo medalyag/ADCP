@@ -65,6 +65,7 @@ foreach ($files as $file) {
         str_starts_with($name, '003_') => $has('team_members'),
         str_starts_with($name, '004_') => $has('messages', 'admin_note'),
         str_starts_with($name, '005_') => $has('projects', 'title_en'),
+        str_starts_with($name, '006_') => $has('users', 'session_epoch'),
         default => false,
     };
     if (!$already) {

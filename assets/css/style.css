@@ -95,7 +95,7 @@ ul{padding-left:1.2rem}
 .missions-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
 .mission-card{background:var(--white);border:1px solid var(--line);border-radius:var(--border-radius);padding:1.6rem 1.4rem;display:flex;flex-direction:column;gap:.25rem;transition:box-shadow .2s,border-color .2s}
 .mission-card:hover{box-shadow:var(--shadow-md);border-color:var(--indigo-200)}
-.mission-icon{width:50px;height:50px;border-radius:12px;background:var(--indigo-800);color:var(--gold);display:grid;place-items:center;font-size:1.3rem;margin-bottom:.8rem}
+.mission-icon{width:50px;height:50px;border-radius:12px;background:var(--indigo-800);color:#fff;display:grid;place-items:center;font-size:1.3rem;margin-bottom:.8rem}
 .mission-card h3{margin-bottom:.35rem}
 .mission-card p{color:var(--gray-dark);flex:1}
 .mission-link{font-weight:600;text-decoration:none;color:var(--indigo-800)}
@@ -110,20 +110,20 @@ ul{padding-left:1.2rem}
 .footer a:hover{color:#fff;text-decoration:underline}
 .footer-title{color:#fff;font-size:1.05rem;margin-bottom:1rem}
 .footer-logo{display:flex;align-items:center;gap:.7rem}
-.footer-logo i{color:var(--gold)}
+.footer-logo i{color:var(--accent-color)}
 .footer-description{font-size:.95rem;color:var(--indigo-200);max-width:42ch}
 .footer-links{list-style:none;margin:0;padding:0}
 .footer-links li{margin:.45rem 0}
 .social-links{display:flex;gap:.6rem;margin-top:1rem}
 .social-link{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff!important}
-.social-link:hover{background:var(--gold);color:var(--indigo-950)!important;text-decoration:none!important}
+.social-link:hover{background:var(--secondary-color);color:#fff!important;text-decoration:none!important}
 .contact-info .contact-item{display:flex;gap:.8rem;margin-bottom:1rem;font-size:.95rem}
-.footer .contact-item i{color:var(--gold);margin-top:.3rem;width:1.1rem;text-align:center}
+.footer .contact-item i{color:var(--accent-color);margin-top:.3rem;width:1.1rem;text-align:center}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1.25rem 0 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-size:.88rem}
 .footer-bottom p{margin:0 0 .3rem}
 .footer-badges{display:flex;flex-wrap:wrap;gap:.6rem}
 .badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.3rem .85rem;font-size:.82rem;color:#fff}
-.badge i{color:var(--gold)}
+.badge i{color:var(--accent-color)}
 
 /* Logo du pied de page */
 img.footer-logo{display:inline-block;vertical-align:middle;width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 .7rem 0 0}

@@ -9,6 +9,8 @@
     </ul>
     <form method="post" action="<?= e(url('/admin/sauvegarde/telecharger')) ?>">
         <?= csrf_field() ?>
+        <div class="field"><label for="bk-pw">Mot de passe actuel (nécessaire pour télécharger)</label>
+            <input id="bk-pw" name="current_password" type="password" required autocomplete="current-password"></div>
         <div class="form-actions"><button class="btn" type="submit"><i class="fas fa-download"></i> Télécharger la sauvegarde</button></div>
     </form>
 </section>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace App\Controllers\Admin;
 
 use App\Core\Audit;
+use App\Core\Auth;
+use App\Core\Session;
 use App\Core\Controller;
 use App\Core\Request;
 use App\Core\SqlDump;
@@ -18,6 +20,12 @@ final class BackupController extends Controller
 
     public function download(Request $r): void
     {
+        $err = Auth::reauthenticate((int) Auth::id(), (string) $r->post('current_password', ''));
+        if ($err !== null) {
+            Audit::log('backup_denied', 'database');
+            Session::flash('error', $err);
+            $this->redirect('/admin/sauvegarde');
+        }
         Audit::log('backup_download', 'database');
         @set_time_limit(120);
         header('Content-Type: application/sql; charset=utf-8');

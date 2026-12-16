@@ -28,6 +28,8 @@
             <?= csrf_field() ?>
             <div class="field"><label for="tfa-pw">Mot de passe actuel (nécessaire pour désactiver)</label>
                 <input id="tfa-pw" name="current_password" type="password" required autocomplete="current-password"></div>
+            <div class="field"><label for="tfa-off-code">Code à 6 chiffres (ou code de secours)</label>
+                <input id="tfa-off-code" name="code" type="text" maxlength="14" required autocomplete="one-time-code"></div>
             <div class="form-actions"><button class="btn btn-danger" type="submit">Désactiver la double authentification</button></div>
         </form>
     <?php elseif ($setupSecret !== null): ?>
@@ -39,6 +41,8 @@
         </ol>
         <form method="post" action="<?= e(url('/admin/compte/2fa/activer')) ?>" autocomplete="off">
             <?= csrf_field() ?>
+            <div class="field"><label for="tfa-on-pw">Mot de passe actuel</label>
+                <input id="tfa-on-pw" name="current_password" type="password" required autocomplete="current-password"></div>
             <div class="field"><label for="tfa-code">Code à 6 chiffres</label>
                 <input id="tfa-code" name="code" type="text" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" required autocomplete="one-time-code"></div>
             <div class="form-actions"><button class="btn" type="submit">Activer</button></div>

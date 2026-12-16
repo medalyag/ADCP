@@ -50,7 +50,7 @@
 
 .transparency-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:var(--space-lg)}
 .transparency-card{padding:1.5rem;border:1px solid var(--line);border-radius:var(--border-radius);background:var(--white);display:flex;flex-direction:column;gap:.35rem}
-.transparency-icon{width:46px;height:46px;border-radius:12px;background:var(--indigo-800);color:var(--gold);display:grid;place-items:center;font-size:1.15rem;margin-bottom:.4rem}
+.transparency-icon{width:46px;height:46px;border-radius:12px;background:var(--indigo-800);color:#fff;display:grid;place-items:center;font-size:1.15rem;margin-bottom:.4rem}
 .transparency-card p{color:var(--gray-dark);flex:1}
 .btn-download{align-self:flex-start;display:inline-flex;gap:.5rem;align-items:center;font-weight:600;text-decoration:none;color:var(--indigo-800);border-bottom:2px solid var(--gold)}
 .btn-download:hover{color:var(--indigo-900)}

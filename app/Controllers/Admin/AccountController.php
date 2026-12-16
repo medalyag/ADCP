@@ -54,6 +54,11 @@ final class AccountController extends Controller
         if (!is_string($secret)) {
             $this->redirect('/admin/compte');
         }
+        $err = Auth::reauthenticate($id, (string) $r->post('current_password', ''));
+        if ($err !== null) {
+            Session::flashErrors(['twofactor' => $err]);
+            $this->redirect('/admin/compte');
+        }
         $step = Totp::verify($secret, (string) $r->post('code', ''));
         if ($step === null) {
             Session::flashErrors(['twofactor' => 'Code incorrect. Vérifiez l\'heure de votre téléphone et réessayez.']);
@@ -71,13 +76,14 @@ final class AccountController extends Controller
     public function disableTwoFactor(Request $r): void
     {
         $id = (int) Auth::id();
-        $hash = User::passwordHash($id);
-        if ($hash === null || !password_verify((string) $r->post('current_password', ''), $hash)) {
+        $err = Auth::reauthenticate($id, (string) $r->post('current_password', ''), (string) $r->post('code', ''));
+        if ($err !== null) {
             Audit::log('2fa_disable_failed', 'user', $id);
-            Session::flashErrors(['twofactor' => 'Mot de passe incorrect.']);
+            Session::flashErrors(['twofactor' => $err]);
             $this->redirect('/admin/compte');
         }
         TwoFactor::disable($id);
+        Auth::refreshSessionEpoch();
         Session::forget('totp_setup');
         Audit::log('2fa_disable', 'user', $id);
         Session::flash('success', 'Double authentification désactivée.');
@@ -103,8 +109,9 @@ final class AccountController extends Controller
             Session::flashErrors(['password' => $error]);
             $this->redirect('/admin/compte');
         }
-        User::setPassword($id, Auth::hash($new));
+        User::setPassword($id, Auth::hash($new)); // coupe aussi toutes les autres sessions de ce compte
         Session::regenerate();
+        Auth::refreshSessionEpoch();
         Audit::log('password_change', 'user', $id);
         Session::flash('success', 'Mot de passe modifié.');
         $this->redirect('/admin/compte');

@@ -1,6 +1,17 @@
 # Journal des changements
 
-## Version actuelle
+## Version actuelle (correctifs de l'audit de sécurité)
+- Limiteur de connexions fiable même en requêtes parallèles (on compte avant de vérifier le mot de passe) ; verrou par couple e-mail+IP (5 / 15 min) pour qu'un tiers ne bloque pas un compte depuis une autre adresse.
+- Messages de contact et offres de partenariat réservés aux administrateurs (données personnelles) ; les éditeurs gèrent le contenu public uniquement.
+- 2FA obligatoire pour tous les comptes (`require_2fa`).
+- Toutes les sessions d'un compte sont coupées après changement/réinitialisation de mot de passe ou retrait de la 2FA (migration `006_session_epoch.sql`).
+- Ré-authentification : mot de passe pour activer la 2FA et télécharger la sauvegarde ; mot de passe + code 2FA pour la désactiver.
+- IP : `X-Forwarded-For` lu seulement depuis un proxy déclaré (`trusted_proxies`).
+- Journal d'activité : libellés complets, échecs de connexion avec empreinte HMAC de l'e-mail visé (jamais en clair) ; `setup_token` jamais conservé dans les anciens champs.
+- Interface : icônes des cartes (accueil, contact) de nouveau bien visibles ; champs « version anglaise » retirés de l'administration (tout se saisit en français).
+- Mots de passe trop faciles refusés (liste courte).
+
+## Version précédente (3)
 - Refonte design : palette bleu + vert émeraude (plus aucune couleur orange/corail), boutons unifiés, navigation épurée (6 liens + « Soutenir » + FR/EN), menu mobile sans dépendance d'icônes.
 - Anglais complet : interface, formulaires, messages d'erreur, dates, et champs « version anglaise » pour projets, actualités, événements, équipe, documents (repli sur le français avec avis).
 - Éditeur de texte riche intégré (titres, gras, italique, souligné, listes, alignement, citations, encadrés, liens, images) ; HTML re-nettoyé par liste blanche (`HtmlSanitizer`).

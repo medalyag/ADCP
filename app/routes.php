@@ -110,18 +110,18 @@ $router->get('/admin/parametres', [SettingsController::class, 'index'], ['role:a
 $router->post('/admin/parametres', [SettingsController::class, 'update'], ['role:admin']);
 
 // Messages et offres de partenariat
-$router->get('/admin/messages', [MessageAdminController::class, 'index'], ['auth']);
-$router->post('/admin/messages/export', [MessageAdminController::class, 'export'], ['auth']);
-$router->get('/admin/messages/{id}', [MessageAdminController::class, 'show'], ['auth']);
-$router->post('/admin/messages/{id}/suivi', [MessageAdminController::class, 'followUp'], ['auth']);
-$router->post('/admin/messages/{id}/lu', [MessageAdminController::class, 'toggle'], ['auth']);
-$router->post('/admin/messages/{id}/supprimer', [MessageAdminController::class, 'destroy'], ['auth']);
+$router->get('/admin/messages', [MessageAdminController::class, 'index'], ['role:admin']);
+$router->post('/admin/messages/export', [MessageAdminController::class, 'export'], ['role:admin']);
+$router->get('/admin/messages/{id}', [MessageAdminController::class, 'show'], ['role:admin']);
+$router->post('/admin/messages/{id}/suivi', [MessageAdminController::class, 'followUp'], ['role:admin']);
+$router->post('/admin/messages/{id}/lu', [MessageAdminController::class, 'toggle'], ['role:admin']);
+$router->post('/admin/messages/{id}/supprimer', [MessageAdminController::class, 'destroy'], ['role:admin']);
 
-$router->get('/admin/partenariats', [PartnershipAdminController::class, 'index'], ['auth']);
-$router->post('/admin/partenariats/export', [PartnershipAdminController::class, 'export'], ['auth']);
-$router->get('/admin/partenariats/{id}', [PartnershipAdminController::class, 'show'], ['auth']);
-$router->post('/admin/partenariats/{id}', [PartnershipAdminController::class, 'update'], ['auth']);
-$router->post('/admin/partenariats/{id}/supprimer', [PartnershipAdminController::class, 'destroy'], ['auth']);
+$router->get('/admin/partenariats', [PartnershipAdminController::class, 'index'], ['role:admin']);
+$router->post('/admin/partenariats/export', [PartnershipAdminController::class, 'export'], ['role:admin']);
+$router->get('/admin/partenariats/{id}', [PartnershipAdminController::class, 'show'], ['role:admin']);
+$router->post('/admin/partenariats/{id}', [PartnershipAdminController::class, 'update'], ['role:admin']);
+$router->post('/admin/partenariats/{id}/supprimer', [PartnershipAdminController::class, 'destroy'], ['role:admin']);
 
 // Comptes utilisateurs : administrateurs uniquement
 $router->get('/admin/utilisateurs', [UserAdminController::class, 'index'], ['role:admin']);

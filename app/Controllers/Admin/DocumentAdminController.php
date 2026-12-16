@@ -22,10 +22,8 @@ final class DocumentAdminController extends Controller
         'category' => 'required',
         'year' => 'int',
         'is_published' => 'bool',
-        'title_en' => 'max:200',
-        'description_en' => 'max:400',
     ];
-    private const LABELS = ['title' => 'Titre', 'description' => 'Description', 'category' => 'Catégorie', 'year' => 'Année', 'is_published' => 'Publié', 'title_en' => 'Title (English)', 'description_en' => 'Description (English)'];
+    private const LABELS = ['title' => 'Titre', 'description' => 'Description', 'category' => 'Catégorie', 'year' => 'Année', 'is_published' => 'Publié'];
 
     public function index(Request $r): void
     {

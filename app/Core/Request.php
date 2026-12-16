@@ -59,6 +59,21 @@ final class Request
     public function ip(): string
     {
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        // X-Forwarded-For n'est lu QUE si la requete vient d'un proxy declare dans config 'trusted_proxies'
+        $trusted = Config::get('trusted_proxies', []);
+        if (is_array($trusted) && $trusted !== [] && in_array($ip, $trusted, true) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            $chain = array_map('trim', explode(',', (string) $_SERVER['HTTP_X_FORWARDED_FOR']));
+            // on remonte la chaine depuis la droite jusqu'a la premiere adresse non fiable
+            for ($i = count($chain) - 1; $i >= 0; $i--) {
+                if (!filter_var($chain[$i], FILTER_VALIDATE_IP)) {
+                    break;
+                }
+                $ip = $chain[$i];
+                if (!in_array($chain[$i], $trusted, true)) {
+                    break;
+                }
+            }
+        }
         return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '0.0.0.0';
     }
 }

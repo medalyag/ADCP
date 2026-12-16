@@ -20,6 +20,12 @@ final class PasswordRules
         if ($email !== '' && stripos($password, explode('@', $email)[0]) !== false && strlen(explode('@', $email)[0]) >= 4) {
             return "Le mot de passe ne doit pas contenir votre identifiant d'email.";
         }
+        $plain = strtolower(preg_replace('/[^a-z0-9]/i', '', $password) ?? '');
+        foreach (['motdepasse', 'password', 'azerty', 'qwerty', '123456789', 'adcp', 'mali2026', 'bamako', 'segou', 'sebougou'] as $weak) {
+            if (str_contains($plain, $weak) && strlen($plain) < strlen($weak) + 6) {
+                return 'Ce mot de passe est trop facile à deviner. Choisissez une phrase plus originale.';
+            }
+        }
         if (!hash_equals($password, $confirm)) {
             return 'Les deux mots de passe ne sont pas identiques.';
         }

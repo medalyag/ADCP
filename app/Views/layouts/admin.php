@@ -5,20 +5,21 @@ use App\Models\Partnership;
 
 $me = Auth::user();
 $current = current_path();
-$unread = Message::unreadCount();
-$newOffers = Partnership::newCount();
+$isAdmin = Auth::hasRole('admin'); // messages et offres = donnees personnelles : reservees aux administrateurs
+$unread = $isAdmin ? Message::unreadCount() : 0;
+$newOffers = $isAdmin ? Partnership::newCount() : 0;
 $nav = [
     ['/admin', 'Tableau de bord', 'fa-gauge', null],
     ['/admin/projets', 'Projets', 'fa-diagram-project', null],
     ['/admin/evenements', 'Événements', 'fa-calendar-days', null],
     ['/admin/actualites', 'Actualités', 'fa-newspaper', null],
-    ['/admin/messages', 'Messages', 'fa-envelope', $unread],
-    ['/admin/partenariats', 'Offres de partenariat', 'fa-handshake', $newOffers],
     ['/admin/documents', 'Documents', 'fa-file-lines', null],
     ['/admin/equipe', 'Équipe', 'fa-people-group', null],
     ['/admin/statistiques', 'Statistiques', 'fa-chart-line', null],
 ];
-if (Auth::hasRole('admin')) {
+if ($isAdmin) {
+    $nav[] = ['/admin/messages', 'Messages', 'fa-envelope', $unread];
+    $nav[] = ['/admin/partenariats', 'Offres de partenariat', 'fa-handshake', $newOffers];
     $nav[] = ['/admin/utilisateurs', 'Utilisateurs', 'fa-users-gear', null];
     $nav[] = ['/admin/parametres', 'Paramètres', 'fa-sliders', null];
     $nav[] = ['/admin/activite', 'Activité', 'fa-clock-rotate-left', null];

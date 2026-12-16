@@ -43,7 +43,7 @@ final class User
 
     public static function setPassword(int $id, string $hash): void
     {
-        Database::run('UPDATE users SET password_hash = ? WHERE id = ?', [$hash, $id]);
+        Database::run('UPDATE users SET password_hash = ?, session_epoch = session_epoch + 1 WHERE id = ?', [$hash, $id]);
     }
 
     public static function passwordHash(int $id): ?string

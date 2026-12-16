@@ -31,3 +31,16 @@ Ajoutez `admin_path` et `site_url` dans `config/config.php`. Sans `admin_path`, 
 ## 4. Limites d'InfinityFree
 Pas de SSH ni de Composer ; `mail()` est bloqué (les messages du formulaire arrivent dans l'admin, aucun email n'est envoyé).
 Les photos de bandeau viennent d'Unsplash (comme l'ancien site) : pour vous en passer, changez les variables `--hero-*` dans `assets/css/theme.css`.
+
+## Après une mise à jour de sécurité
+1. `git pull`, puis `php tools/migrate.php` (ou, dans phpMyAdmin, importez `database/migrations/006_session_epoch.sql`).
+2. Chaque compte (admin **et** éditeur) devra activer la double authentification à sa prochaine connexion.
+3. `trusted_proxies` : laissez `[]` sur InfinityFree. Vérifiez après déploiement que le journal d'activité distingue bien deux visiteurs d'adresses différentes ; sinon contactez l'hébergeur.
+
+## Liste de contrôle après déploiement
+- `/config/config.php`, `/storage/`, `/database/`, `/.git/` : réponse 403 ou 404.
+- `/admin` : 404 (seule l'adresse secrète fonctionne).
+- `env` = `production`, `force_https` = `true`, `require_2fa` = `true`.
+- `admin_path`, `setup_token`, `app_key` : longs, différents entre eux, jamais partagés.
+- 2FA active sur tous les comptes ; compte MySQL limité à ce site.
+- Une sauvegarde récente conservée hors du site ; `tests/run.sh` réussit contre le site déployé.

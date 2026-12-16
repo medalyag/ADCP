@@ -47,12 +47,14 @@ g ok | grep -q '<h2>T</h2><p class="align-center"><strong>g</strong> <em>i</em> 
 echo "== Enregistrement d'un article riche"
 T=$(tok $J $A/actualites/nouveau)
 BODY='<h2>Titre</h2><p>Texte <b>gras</b> <script>alert(1)</script> <a href="javascript:alert(1)">piege</a></p><div class="callout">Important</div>'
-R=$(curl -s -o /dev/null -w '%{http_code}' -b $J -c $J --form-string _csrf=$T --form-string 'title=Article riche test' --form-string 'excerpt=Un extrait suffisamment long' --form-string "body=$BODY" --form-string 'body_en=<p>English <i>body</i></p>' --form-string 'title_en=Rich test article' --form-string 'excerpt_en=An excerpt in English' --form-string category=projet --form-string read_minutes=3 --form-string published_at=2026-01-01T10:00 --form-string is_published=1 $A/actualites)
+R=$(curl -s -o /dev/null -w '%{http_code}' -b $J -c $J --form-string _csrf=$T --form-string 'title=Article riche test' --form-string 'excerpt=Un extrait suffisamment long' --form-string "body=$BODY" --form-string category=projet --form-string read_minutes=3 --form-string published_at=2026-01-01T10:00 --form-string is_published=1 $A/actualites)
 [ "$R" = 303 ] && ok "article enregistre" || ko "enregistrement ($R)"
 mysql adcp_test -N -e "select body from articles where title='Article riche test'" | grep -qiE 'script|javascript' && ko "HTML dangereux en base" || ok "base : HTML nettoye"
 SL=$(mysql adcp_test -N -e "select slug from articles where title='Article riche test'")
 curl -s $BASE/actualites/$SL | grep -q '<div class="callout">Important</div>' && ok "rendu public fidele (bloc)" || ko "rendu public"
 curl -s $BASE/actualites/$SL | grep -q 'alert(1)' && ko "script dans la page publique" || ok "aucun script dans la page publique"
+# plus de champs anglais dans l'admin : on injecte la traduction en base pour tester l'affichage public
+mysql adcp_test -e "update articles set title_en='Rich test article', excerpt_en='An excerpt in English', body_en='<p>English <i>body</i></p>' where title='Article riche test'"
 curl -s $BASE/en/actualites/$SL | grep -q 'English <em>body</em>' && ok "version anglaise affichee" || ko "version anglaise"
 curl -s $BASE/en/actualites/$SL | grep -q 'Rich test article' && ok "titre anglais" || ko "titre anglais"
 echo "== Repli francais"

@@ -46,10 +46,7 @@
     <div class="form-actions">
         <button type="submit" class="btn"><i class="fas fa-floppy-disk"></i> Enregistrer</button>
         <?php if (in_array($c['key'], ['projets', 'evenements', 'actualites'], true)): ?>
-        <label class="preview-lang">Aperçu en
-            <select name="preview_lang"><option value="fr">Français</option><option value="en">English</option></select>
-        </label>
-        <button type="submit" class="btn btn-outline" formaction="<?= e(url('/admin/apercu/' . $c['key'] . ($row ? '/' . (int) $row['id'] : ''))) ?>" formtarget="_blank"><i class="fas fa-eye"></i> Aperçu avant publication</button>
+                <button type="submit" class="btn btn-outline" formaction="<?= e(url('/admin/apercu/' . $c['key'] . ($row ? '/' . (int) $row['id'] : ''))) ?>" formtarget="_blank"><i class="fas fa-eye"></i> Aperçu avant publication</button>
         <?php endif; ?>
     </div>
 </form>

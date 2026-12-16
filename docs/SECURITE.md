@@ -31,6 +31,14 @@ Sur InfinityFree, créez si possible un utilisateur MySQL dédié au site avec *
 - Images de l'éditeur : mêmes contrôles que tout téléversement (type réel, ré‑encodage, nom aléatoire).
 - La sauvegarde SQL contient les comptes et les messages : à conserver sur un appareil protégé.
 
+## Correctifs de l'audit (décembre 2026)
+- Anti-force brute : tentative comptée *avant* la vérification (`RateLimiter::attempt`), seuils : 10/IP, 5/e-mail+IP, 20/e-mail (15 min).
+- Rôles : messages, offres de partenariat et leurs exports = `role:admin`. 2FA obligatoire pour tous (`require_2fa`).
+- Sessions : colonne `users.session_epoch` ; incrémentée à chaque changement de mot de passe ou retrait de 2FA, ce qui invalide les autres sessions.
+- Actions sensibles : mot de passe requis pour activer la 2FA et télécharger la sauvegarde ; mot de passe + code pour désactiver la 2FA (5 essais / 15 min).
+- IP : `REMOTE_ADDR` uniquement, sauf proxy listé dans `trusted_proxies`.
+- Tests : `tests/audit-local.sh`.
+
 ## Limites honnêtes
 - L'adresse secrète est un **complément**, pas une protection à elle seule : le mot de passe et la 2FA restent l'essentiel.
 - Sans 2FA, un mot de passe volé donne accès à l'admin : activez‑la pour **tous** les comptes.

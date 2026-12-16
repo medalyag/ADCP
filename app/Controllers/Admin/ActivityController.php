@@ -15,6 +15,10 @@ final class ActivityController extends Controller
         '2fa_disable' => '2FA désactivée', '2fa_disable_failed' => 'Désactivation 2FA refusée', '2fa_reset_by_admin' => '2FA retirée par un admin',
         'create' => 'Création', 'update' => 'Modification', 'delete' => 'Suppression', 'backup_download' => 'Sauvegarde téléchargée',
         'password_change' => 'Mot de passe changé', 'password_reset' => 'Mot de passe réinitialisé',
+        'login_failed' => 'Connexion refusée', 'login_locked' => 'Connexion bloquée (trop d\'essais)', 'password_change_failed' => 'Changement de mot de passe refusé',
+        'export' => 'Export de données', 'user_create' => 'Compte créé', 'user_update' => 'Compte modifié', 'user_password_reset' => 'Mot de passe réinitialisé par un admin',
+        'setup_admin' => 'Premier administrateur créé', 'backup_denied' => 'Sauvegarde refusée', 'reauth_failed' => 'Ré-authentification refusée',
+        'reauth_locked' => 'Ré-authentification bloquée',
     ];
     private const PER_PAGE = 50;
 

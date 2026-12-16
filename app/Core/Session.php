@@ -97,7 +97,7 @@ final class Session
     /** Conserve les saisies (sans mots de passe) pour reafficher le formulaire apres une erreur. */
     public static function flashOld(array $input): void
     {
-        unset($input['password'], $input['password_confirm'], $input['_csrf']);
+        unset($input['password'], $input['password_confirm'], $input['current_password'], $input['code'], $input['setup_token'], $input['_csrf']);
         $_SESSION['_old'] = array_map(static fn($v) => is_scalar($v) ? (string) $v : '', $input);
     }
 

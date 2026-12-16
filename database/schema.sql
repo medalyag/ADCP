@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
     totp_enabled  TINYINT(1) NOT NULL DEFAULT 0,
     totp_last_step BIGINT UNSIGNED NULL,   -- anti-rejeu des codes
     totp_recovery TEXT NULL,               -- empreintes des codes de secours
+    session_epoch INT UNSIGNED NOT NULL DEFAULT 0, -- incremente pour couper toutes les sessions ouvertes
     created_at    DATETIME NOT NULL,
     PRIMARY KEY (id),
     UNIQUE KEY uq_users_email (email)
@@ -145,6 +146,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
     entity     VARCHAR(40) NOT NULL,
     entity_id  INT UNSIGNED NULL,
     ip_hash    CHAR(64) NULL,
+    target_hash CHAR(16) NULL,   -- empreinte HMAC de l'e-mail vise (jamais l'e-mail en clair)
     created_at DATETIME NOT NULL,
     PRIMARY KEY (id),
     KEY idx_audit_date (created_at)

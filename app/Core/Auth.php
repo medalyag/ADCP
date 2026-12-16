@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Models\User;
+
 final class Auth
 {
     private const MAX_FAILS = 5;
@@ -15,8 +17,14 @@ final class Auth
 
     public static function attempt(string $email, string $password, string $ip): bool|string
     {
-        if (RateLimiter::tooMany('login_ip', $ip, 10, self::WINDOW)
-            || RateLimiter::tooMany('login_email', $email, self::MAX_FAILS, self::WINDOW)) {
+        // On compte AVANT de verifier le mot de passe : des requetes en parallele ne contournent plus la limite.
+        // Verrou par couple e-mail+IP (strict) ; l'e-mail seul a un seuil plus haut, pour qu'un tiers
+        // ne puisse pas bloquer facilement le compte d'un administrateur depuis une autre adresse IP.
+        $okIp = RateLimiter::attempt('login_ip', $ip, 10, self::WINDOW);
+        $okPair = RateLimiter::attempt('login_pair', $email . '|' . $ip, self::MAX_FAILS, self::WINDOW);
+        $okMail = RateLimiter::attempt('login_email', $email, 20, self::WINDOW);
+        if (!$okIp || !$okPair || !$okMail) {
+            Audit::log('login_locked', 'user', null, null, $ip, substr(Security::fingerprint($email), 0, 16));
             return 'locked';
         }
 
@@ -25,9 +33,7 @@ final class Auth
         $ok = password_verify($password, $hash) && $user !== null && (int) $user['active'] === 1;
 
         if (!$ok) {
-            RateLimiter::hit('login_ip', $ip);
-            RateLimiter::hit('login_email', $email);
-            Audit::log('login_failed', 'user', null, null, $ip);
+            Audit::log('login_failed', 'user', null, null, $ip, substr(Security::fingerprint($email), 0, 16));
             return false;
         }
 
@@ -35,6 +41,8 @@ final class Auth
             Database::run('UPDATE users SET password_hash = ? WHERE id = ?', [self::hash($password), $user['id']]);
         }
         RateLimiter::clear('login_email', $email);
+        RateLimiter::clear('login_pair', $email . '|' . $ip);
+        RateLimiter::release('login_ip', $ip);
 
         // Double authentification : le mot de passe seul ne suffit pas, on attend le code
         if ((int) ($user['totp_enabled'] ?? 0) === 1) {
@@ -52,9 +60,31 @@ final class Auth
         Session::regenerate(); // anti fixation de session
         Session::forget('pending_2fa');
         Session::set('user_id', $userId);
+        Session::set('epoch', self::epochOf($userId));
         Session::set('ua', hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')));
         Database::run('UPDATE users SET last_login = NOW() WHERE id = ?', [$userId]);
         Audit::log('login', 'user', $userId, $userId, $ip);
+    }
+
+    /** Compteur de revocation des sessions de l'utilisateur (incremente a chaque changement de mot de passe / 2FA). */
+    public static function epochOf(int $userId): int
+    {
+        return (int) Database::value('SELECT session_epoch FROM users WHERE id = ?', [$userId]);
+    }
+
+    /** Apres une action de l'utilisateur sur son propre compte : garde SA session valide, coupe toutes les autres. */
+    public static function refreshSessionEpoch(): void
+    {
+        $id = Session::get('user_id');
+        if (is_int($id)) {
+            Session::set('epoch', self::epochOf($id));
+        }
+    }
+
+    /** Coupe toutes les sessions ouvertes d'un utilisateur. */
+    public static function revokeSessions(int $userId): void
+    {
+        Database::run('UPDATE users SET session_epoch = session_epoch + 1 WHERE id = ?', [$userId]);
     }
 
     /** Utilisateur en attente de son code 2FA (valable 5 min), ou null. */
@@ -80,7 +110,9 @@ final class Auth
         if ($id === null) {
             return false;
         }
-        if (RateLimiter::tooMany('totp_user', (string) $id, 5, self::WINDOW) || RateLimiter::tooMany('totp_ip', $ip, 15, self::WINDOW)) {
+        $okU = RateLimiter::attempt('totp_user', (string) $id, 5, self::WINDOW);
+        $okI = RateLimiter::attempt('totp_ip', $ip, 15, self::WINDOW);
+        if (!$okU || !$okI) {
             Session::forget('pending_2fa');
             return 'locked';
         }
@@ -97,14 +129,36 @@ final class Auth
             }
         }
         if (!$ok) {
-            RateLimiter::hit('totp_user', (string) $id);
-            RateLimiter::hit('totp_ip', $ip);
             Audit::log('2fa_failed', 'user', $id, $id, $ip);
             return false;
         }
         RateLimiter::clear('totp_user', (string) $id);
+        RateLimiter::release('totp_ip', $ip);
         self::completeLogin($id, $ip);
         return true;
+    }
+
+    /**
+     * Re-authentification avant une action sensible : mot de passe actuel (+ code 2FA si demande).
+     * Limitee a 5 essais / 15 min par utilisateur. Retourne null si OK, sinon le message d'erreur.
+     */
+    public static function reauthenticate(int $userId, string $password, ?string $code = null): ?string
+    {
+        if (!RateLimiter::attempt('reauth', (string) $userId, 5, self::WINDOW)) {
+            Audit::log('reauth_locked', 'user', $userId);
+            return 'Trop de tentatives. Réessayez dans quelques minutes.';
+        }
+        $hash = User::passwordHash($userId);
+        if ($hash === null || !password_verify($password, $hash)) {
+            Audit::log('reauth_failed', 'user', $userId);
+            return 'Mot de passe incorrect.';
+        }
+        if ($code !== null && !TwoFactor::verifyCode($userId, $code)) {
+            Audit::log('reauth_failed', 'user', $userId);
+            return 'Code de double authentification incorrect.';
+        }
+        RateLimiter::release('reauth', (string) $userId);
+        return null;
     }
 
     public static function logout(): void
@@ -137,8 +191,8 @@ final class Auth
             self::$loaded = true;
             return null;
         }
-        $user = Database::one('SELECT id, name, email, role, active, totp_enabled FROM users WHERE id = ?', [$id]);
-        if ($user === null || (int) $user['active'] !== 1) {
+        $user = Database::one('SELECT id, name, email, role, active, totp_enabled, session_epoch FROM users WHERE id = ?', [$id]);
+        if ($user === null || (int) $user['active'] !== 1 || (int) $user['session_epoch'] !== (int) Session::get('epoch', -1)) {
             self::logout();
             self::$loaded = true;
             return null;
@@ -169,11 +223,11 @@ final class Auth
             Response::redirect('/admin/login');
             return false;
         }
-        // Les administrateurs doivent activer la double authentification (desactivable dans config.php)
-        if (Config::get('require_2fa_admins', true) && $user['role'] === 'admin' && (int) ($user['totp_enabled'] ?? 0) !== 1) {
+        // Tous les comptes doivent activer la double authentification (desactivable dans config.php)
+        if (Config::get('require_2fa', Config::get('require_2fa_admins', true)) && (int) ($user['totp_enabled'] ?? 0) !== 1) {
             $allowed = ['/admin/compte', '/admin/compte/2fa/preparer', '/admin/compte/2fa/activer', '/admin/logout'];
             if (!in_array(current_path(), $allowed, true)) {
-                Session::flash('error', 'Pour protéger les données de l\'ONG, les administrateurs doivent activer la double authentification avant de continuer.');
+                Session::flash('error', 'Pour protéger les données de l\'ONG, tous les comptes doivent activer la double authentification avant de continuer.');
                 Response::redirect('/admin/compte');
                 return false;
             }
