@@ -26,6 +26,8 @@ final class Database
                     PDO::ATTR_EMULATE_PREPARES => false,
                     PDO::ATTR_STRINGIFY_FETCHES => false,
                 ]);
+                // NOW() doit donner la meme heure que PHP (fuseau defini dans bootstrap.php)
+                self::$pdo->exec("SET time_zone = '" . date('P') . "'");
             } catch (\PDOException $e) {
                 // Ne jamais exposer l'hote ou le mot de passe dans un message d'erreur
                 error_log('Connexion BD impossible : ' . $e->getMessage());
